@@ -2,6 +2,13 @@
   "name": "invdsp",
   "version": "1.0.0",
   "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "invdsp": "./bin/invdsp.mjs"
+  },
   "description": "InvDSP — From Audio to Editable Code: Bi-Level Neuro-Symbolic Synthesis of Audio DSP Programs",
   "license": "MIT",
   "author": "Zhengyang Ma",
@@ -14,7 +21,9 @@
     "node": ">=18.0.0"
   },
   "scripts": {
+    "invdsp": "node bin/invdsp.mjs",
     "verify": "node scripts/verify_setup.mjs",
+    "build:native": "cmake -S native -B native/build && cmake --build native/build --config Release",
     "eval:invafx12": "node scripts/run_invafx12.mjs",
     "eval:fixed-rack": "node scripts/run_fixed_rack.mjs",
     "eval:invsynth4": "node scripts/run_invsynth4.mjs",

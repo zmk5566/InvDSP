@@ -276,3 +276,9 @@ export async function evaluateCodeOnDisjointStereo(code, taskDef) {
     perStem,
   };
 }
+
+// Single-pair convenience wrapper computing all 5 strictly unoptimized metrics + MR-STFT/LT-Spec
+export function computeIndependentMetrics(targetAudio, candAudio) {
+  const bundle = precomputeDisjointTargetBundles([targetAudio])[0];
+  return scoreOnDisjointTarget(bundle, candAudio);
+}

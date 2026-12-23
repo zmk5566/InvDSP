@@ -3,9 +3,12 @@
 // for both stereo effects (2-in/2-out) and polyphonic MIDI synthesizers (0-in/2-out, 12 voices),
 // plus WAV I/O, FFT spectral analysis, and acoustic safety probes.
 import {existsSync, readFileSync} from 'node:fs';
+import {spawn} from 'node:child_process';
+import {createInterface} from 'node:readline';
 import {createRequire} from 'node:module';
 import {dirname, resolve} from 'node:path';
 import {performance} from 'node:perf_hooks';
+import {findFaustLibraryDir} from './faust-api.mjs';
 import {
   instantiateFaustModuleFromFile,
   LibFaust,
@@ -527,13 +530,190 @@ class FaustWasmEngine {
   }
 }
 
+class NativeFaustWorker {
+  constructor(binaryPath) {
+    this.binaryPath = binaryPath;
+    this.proc = null;
+    this.rl = null;
+    this.pending = [];
+    this.assets = new Map();
+  }
+
+  ensureProc() {
+    if (this.proc && !this.proc.killed && this.proc.exitCode === null) return;
+    const args = ['--sample-rate', String(SAMPLE_RATE)];
+    const libDir = findFaustLibraryDir();
+    if (libDir) args.push('--faust-lib', libDir);
+    this.proc = spawn(this.binaryPath, args, {stdio: ['pipe', 'pipe', 'pipe']});
+    this.rl = createInterface({input: this.proc.stdout, crlfDelay: Infinity});
+    this.rl.on('line', line => {
+      const waiter = this.pending.shift();
+      if (!waiter) return;
+      try {
+        const msg = JSON.parse(line);
+        if (msg.ok === false) waiter.reject(new Error(msg.error || 'Native JIT error'));
+        else waiter.resolve(msg);
+      } catch (err) {
+        waiter.reject(new Error(`Invalid native worker JSON: ${line.slice(0, 120)}`));
+      }
+    });
+    this.proc.on('exit', code => {
+      while (this.pending.length) {
+        this.pending.shift().reject(new Error(`Native JIT worker exited unexpectedly (code=${code}).`));
+      }
+      this.proc = null;
+    });
+  }
+
+  sendLine(line) {
+    this.ensureProc();
+    return new Promise((resolveFn, rejectFn) => {
+      this.pending.push({resolve: resolveFn, reject: rejectFn});
+      this.proc.stdin.write(line + '\n');
+    });
+  }
+
+  async request(req) {
+    if (req.op === 'load') {
+      this.assets.clear();
+      let pcmB64 = '-';
+      if (req.audioAssets) {
+        for (const [id, asset] of Object.entries(req.audioAssets)) {
+          this.assets.set(id, asset);
+          pcmB64 = asset.pcm || '-';
+        }
+      }
+      const fx = req.racks?.[0]?.effects?.[0];
+      if (!fx) throw new Error('NativeFaustWorker only handles stereo effects.');
+      const codeB64 = Buffer.from(fx.code, 'utf8').toString('base64');
+      const res = await this.sendLine(`LOAD_FX ${codeB64} ${pcmB64}`);
+      return {ok: true, parameters: [res.parameters || []]};
+    }
+
+    if (req.op === 'setParam') {
+      const addrB64 = Buffer.from(String(req.address), 'utf8').toString('base64');
+      await this.sendLine(`SET_PARAM ${addrB64} ${Number(req.value)}`);
+      return {ok: true};
+    }
+
+    if (req.op === 'play') {
+      for (const ev of req.events ?? []) {
+        if (ev.address !== undefined && ev.value !== undefined) {
+          const addrB64 = Buffer.from(String(ev.address), 'utf8').toString('base64');
+          await this.sendLine(`SET_PARAM ${addrB64} ${Number(ev.value)}`);
+        }
+      }
+      const clip = req.audioClips?.[0];
+      const startSample = Math.round((clip?.time || 0) * SAMPLE_RATE);
+      const asset = clip ? this.assets.get(clip.assetId) : null;
+      const durSamples = Math.round((clip?.duration || (asset ? asset.frames / SAMPLE_RATE : 0)) * SAMPLE_RATE);
+      await this.sendLine(`PLAY_FX ${startSample} ${durSamples}`);
+      return {ok: true};
+    }
+
+    if (req.op === 'render') {
+      const total = req.frames | 0;
+      const res = await this.sendLine(`RENDER ${total}`);
+      const raw = Buffer.from(res.pcm_f32_b64 || '', 'base64');
+      const floats = new Float32Array(raw.buffer, raw.byteOffset, Math.floor(raw.byteLength / 4));
+      const left = new Float32Array(total);
+      const right = new Float32Array(total);
+      for (let i = 0; i < total; i++) {
+        left[i] = floats[i * 2] ?? 0;
+        right[i] = floats[i * 2 + 1] ?? 0;
+      }
+      return {left, right};
+    }
+
+    throw new Error(`Unknown sandbox op: ${req.op}`);
+  }
+
+  destroy() {
+    if (this.proc) {
+      try { this.proc.stdin.write('QUIT\n'); } catch {}
+      try { this.proc.kill(); } catch {}
+      this.proc = null;
+    }
+    this.rl?.close();
+    this.rl = null;
+  }
+}
+
+export function resolveNativeBinary() {
+  const candidates = [
+    process.env.INVDSP_NATIVE_BIN,
+    resolve(import.meta.dirname, '../../native/build/invdsp_jit'),
+    resolve(import.meta.dirname, '../../native/build/Release/invdsp_jit'),
+  ].filter(Boolean);
+  for (const p of candidates) {
+    if (existsSync(p)) return p;
+  }
+  return null;
+}
+
+let requestedBackend = (process.env.INVDSP_BACKEND || 'wasm').toLowerCase();
+
+export function setSandboxBackend(mode) {
+  const m = String(mode || 'wasm').toLowerCase();
+  if (m !== 'wasm' && m !== 'native') {
+    throw new Error(`Invalid backend "${mode}". Expected "wasm" or "native".`);
+  }
+  if (m === 'native' && !resolveNativeBinary()) {
+    throw new Error(
+      'Native LLVM-JIT backend requested, but native/build/invdsp_jit was not found. ' +
+      'Build it via `npm run build:native` (see native/README.md) or use `--backend wasm`.'
+    );
+  }
+  requestedBackend = m;
+}
+
+export function getSandboxBackendInfo() {
+  const nativeBin = resolveNativeBinary();
+  const active = requestedBackend === 'native' && nativeBin ? 'native' : 'wasm';
+  return {
+    backend: active,
+    nativeAvailable: Boolean(nativeBin),
+    nativeBinary: nativeBin,
+  };
+}
+
+// Hybrid router: routes stereo FX to Native LLVM-JIT when enabled, and polyphonic
+// MIDI instruments cleanly to FaustWasmEngine.
+class HybridSandboxEngine {
+  constructor() {
+    this.wasm = new FaustWasmEngine();
+    this.native = null;
+    this.activeTarget = this.wasm;
+  }
+
+  async request(req) {
+    if (req.op === 'load') {
+      const isFx = Boolean(req.racks?.[0]?.effects?.length);
+      const nativeBin = requestedBackend === 'native' ? resolveNativeBinary() : null;
+      if (isFx && nativeBin) {
+        if (!this.native) this.native = new NativeFaustWorker(nativeBin);
+        this.activeTarget = this.native;
+      } else {
+        this.activeTarget = this.wasm;
+      }
+    }
+    return this.activeTarget.request(req);
+  }
+
+  destroyProcessor() {
+    this.wasm.destroyProcessor();
+    this.native?.destroy();
+    this.native = null;
+  }
+}
+
 class HeadlessSandboxPool {
   constructor() {
     this.engine = null;
     this.queue = Promise.resolve();
   }
   ensure() {
-    if (!this.engine) this.engine = new FaustWasmEngine();
+    if (!this.engine) this.engine = new HybridSandboxEngine();
     return this.engine;
   }
   async reset() {

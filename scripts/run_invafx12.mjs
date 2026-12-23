@@ -16,6 +16,7 @@ import {
   renderCandidateOnStem,
   encodeStereoWav,
   analyzeStereoBuffer,
+  setSandboxBackend,
   shutdownSandbox,
 } from '../src/runtime/faust-sandbox.mjs';
 import {lookupFaustApi} from '../src/runtime/faust-api.mjs';
@@ -615,14 +616,39 @@ async function runSingleJob({modelCfg, condition, task, stems, tgtData, bundles,
 }
 
 function parseCli(argv) {
+  if (argv.includes('-h') || argv.includes('--help')) {
+    console.log(`InvAFx-12 Multi-Provider Benchmark Runner
+
+Usage:
+  node scripts/run_invafx12.mjs [options]
+
+Options:
+  --specs <m1:cond1,...>     Comma-separated modelId:condition specs (default: astra_or:bilevel_audio)
+                             Models: ${Object.keys(MODEL_REGISTRY).join(', ')} (or custom via --custom-model)
+                             Conditions: bilevel_audio, bilevel_text, audio_only, probes_only,
+                                         bilevel_r1_only, bilevel_bo3_nofb
+  --custom-model <slug>      Register a custom model under id "custom" (e.g. openai/gpt-4o-audio-preview)
+  --provider <type>          Provider for --custom-model: openrouter | openai_chat | openai_responses | deepseek
+  --tasks <id1,id2,...>      Subset of InvAFx-12 task IDs (default: all 12 tasks)
+  --budget <int>             Inner optimizer evaluations per round (default: 180)
+  --concurrency <int>        Parallel jobs (default: 2)
+  --seed <int>               Optimizer RNG seed (default: 1)
+  --backend <wasm|native>    DSP runtime backend (default: wasm)
+  --out <filename.jsonl>     Output JSONL filename inside results/
+  --resume                   Resume an interrupted JSONL run
+  -h, --help                 Show this help message`);
+    process.exit(0);
+  }
   const opts = {
-    specs: ['codex:bilevel_text'], // list of modelId:condition pairs
+    specs: ['astra_or:bilevel_audio'],
     tasks: null,
     budget: 180,
     concurrency: 2,
     seed: 1,
     out: 'invafx12_run.jsonl',
     resume: false,
+    customModel: null,
+    customProvider: 'openrouter',
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -633,6 +659,19 @@ function parseCli(argv) {
     else if (a === '--seed') opts.seed = Number(argv[++i]);
     else if (a === '--out') opts.out = argv[++i];
     else if (a === '--resume') opts.resume = true;
+    else if (a === '--backend') setSandboxBackend(argv[++i]);
+    else if (a === '--custom-model') opts.customModel = argv[++i];
+    else if (a === '--provider') opts.customProvider = argv[++i];
+  }
+  if (opts.customModel) {
+    MODEL_REGISTRY.custom = {
+      id: 'custom',
+      provider: opts.customProvider,
+      model: opts.customModel,
+      maxTokens: 4096,
+      supportsAudio: /audio|astra|gemini/i.test(opts.customModel),
+      supportsTools: true,
+    };
   }
   return opts;
 }

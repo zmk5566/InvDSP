@@ -5,9 +5,10 @@
 import {writeFileSync, mkdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {shutdownSandbox} from '../src/runtime/faust-sandbox.mjs';
+import {shutdownSandbox, setSandboxBackend, getSandboxBackendInfo} from '../src/runtime/faust-sandbox.mjs';
 import {precomputeEvalBundle} from '../src/core/probes.mjs';
 import {optimizeFaustSliders} from '../src/core/optimizer.mjs';
+import {optimizeEffectCMAES} from '../src/core/bilevel.mjs';
 import {getUniversalStems} from '../src/benchmarks/stems_and_targets.mjs';
 import {INVAFX12_TASKS, renderInvAFxTask} from '../src/benchmarks/invafx12_tasks.mjs';
 import {evaluateCodeOnDisjointStereo} from '../src/core/metrics.mjs';
@@ -84,52 +85,80 @@ process =
 `;
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const stems = getUniversalStems();
-  const budget = Number(process.argv[2]) || 540;
-  const outFile = process.argv[3] || `invafx12_stito_uberchain_${budget}.json`;
-  mkdirSync(RESULTS_DIR, {recursive: true});
+  const argv = process.argv.slice(2);
+  if (argv.includes('-h') || argv.includes('--help')) {
+    console.log(`InvAFx-12 Non-LLM 23-Parameter Fixed-Rack Baselines (Coord+ES & CMA-ES, $0 API cost)
 
-  console.log(`=== P0-2: NON-LLM ST-ITO-STYLE FIXED UBER-CHAIN BASELINE (budget=${budget} evals/task, 23 sliders, $0 cost) ===`);
-  const rows = [];
+Usage:
+  node scripts/run_fixed_rack.mjs [options]
 
-  for (const task of INVAFX12_TASKS) {
-    const tgtData = await renderInvAFxTask(task);
-    const refBundle = precomputeEvalBundle(tgtData.refWet, {modStartSec: 1.28, modEndSec: 2.78});
-    const opt = await optimizeFaustSliders(FIXED_UBER_CHAIN_FAUST, stems.ref, tgtData.refWet, {
-      budget,
-      evalBundle: refBundle,
-      compositeLoss: true,
-    });
-    const disjoint = await evaluateCodeOnDisjointStereo(opt.patchedCode, task);
-    const rec = {
-      baseline: `stito_uberchain_${budget}`,
-      taskId: task.id,
-      family: task.family,
-      isBlackboxNonFaust: task.isBlackboxNonFaust,
-      budget,
-      optMs: opt.optMs,
-      refInitMR: opt.initLoss,
-      refBestMR: opt.bestLoss,
-      disjointStereo: disjoint.mean,
-      patchedCode: opt.patchedCode,
-    };
-    rows.push(rec);
-    const m = disjoint.mean;
-    console.log(
-      `${task.id.padEnd(28)} | ${task.family.padEnd(18)} | ref=${opt.initLoss}->${opt.bestLoss} dB (${(opt.optMs/1000).toFixed(1)}s) | disjoint: MR=${m.mrStftDb} LT=${m.ltSpecDb} LogMel=${m.logMelL1Db} MFCC=${m.mfccL2} Env=${m.envRmsL1Db} LRCorr=${m.stereoCorrErr}`
-    );
+Options:
+  --optimizer <coord|cmaes|both>  Optimizer to run (default: coord)
+  --budget <int>                  Evaluations per task (default: 540)
+  --tasks <id1,id2,...>           Comma-separated subset of InvAFx-12 task IDs
+  --backend <wasm|native>         DSP backend (default: wasm)
+  --out <filename.json>           Output filename inside results/
+  -h, --help                      Show this help message`);
+    process.exit(0);
   }
 
-  const outPath = resolve(RESULTS_DIR, outFile);
-  writeFileSync(outPath, JSON.stringify(rows, null, 2));
+  let optimizer = 'coord';
+  let budget = 540;
+  let taskFilter = null;
+  let outFile = null;
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--optimizer') optimizer = String(argv[++i] || 'coord').toLowerCase();
+    else if (a === '--budget') budget = Number(argv[++i]) || 540;
+    else if (a === '--tasks') taskFilter = argv[++i].split(',').map(s => s.trim()).filter(Boolean);
+    else if (a === '--backend') setSandboxBackend(argv[++i]);
+    else if (a === '--out') outFile = argv[++i];
+    else if (/^\d+$/.test(a)) budget = Number(a);
+  }
 
-  const avg = (k, d3 = false) => {
-    const v = rows.reduce((s, x) => s + x.disjointStereo[k], 0) / rows.length;
-    return d3 ? v.toFixed(3) : v.toFixed(2);
-  };
-  console.log('\n=== ST-ITO FIXED UBER-CHAIN SUMMARY (12 tasks on 4 Disjoint True-Stereo Stems) ===');
-  console.log(
-    `stito_uberchain_${budget} | MR-STFT=${avg('mrStftDb')} dB | LT-Spec=${avg('ltSpecDb')} dB | LogMel=${avg('logMelL1Db')} dB | MFCC=${avg('mfccL2')} | EnvRMS=${avg('envRmsL1Db')} dB | DR-Err=${avg('dynRangeErrDb')} dB | LRCorr=${avg('stereoCorrErr', true)}`
-  );
+  const stems = getUniversalStems();
+  const tasks = taskFilter ? INVAFX12_TASKS.filter(t => taskFilter.includes(t.id)) : INVAFX12_TASKS;
+  const modes = optimizer === 'both' ? ['coord', 'cmaes'] : [optimizer];
+  mkdirSync(RESULTS_DIR, {recursive: true});
+
+  for (const mode of modes) {
+    const info = getSandboxBackendInfo();
+    console.log(`\n=== NON-LLM 23-PARAM FIXED-RACK BASELINE (${mode.toUpperCase()}, budget=${budget}, tasks=${tasks.length}, backend=${info.backend}) ===`);
+    const rows = [];
+    for (const task of tasks) {
+      const tgtData = await renderInvAFxTask(task);
+      const refBundle = precomputeEvalBundle(tgtData.refWet, {modStartSec: 1.28, modEndSec: 2.78});
+      const opt = mode === 'cmaes'
+        ? await optimizeEffectCMAES(FIXED_UBER_CHAIN_FAUST, stems.ref, tgtData.refWet, {budget, evalBundle: refBundle})
+        : await optimizeFaustSliders(FIXED_UBER_CHAIN_FAUST, stems.ref, tgtData.refWet, {budget, evalBundle: refBundle, compositeLoss: true});
+      const disjoint = await evaluateCodeOnDisjointStereo(opt.patchedCode, task);
+      const rec = {
+        baseline: `fixed_rack_${mode}_${budget}`,
+        taskId: task.id,
+        family: task.family,
+        isBlackboxNonFaust: task.isBlackboxNonFaust,
+        budget,
+        optMs: opt.optMs,
+        refInitMR: opt.initLoss,
+        refBestMR: opt.bestLoss,
+        disjointStereo: disjoint.mean,
+        patchedCode: opt.patchedCode,
+      };
+      rows.push(rec);
+      const m = disjoint.mean;
+      console.log(
+        `${task.id.padEnd(28)} | ${task.family.padEnd(18)} | ref=${opt.initLoss}->${opt.bestLoss} dB (${(opt.optMs/1000).toFixed(1)}s) | disjoint: MR=${m.mrStftDb} LT=${m.ltSpecDb} LogMel=${m.logMelL1Db} MFCC=${m.mfccL2} Env=${m.envRmsL1Db} LRCorr=${m.stereoCorrErr}`
+      );
+    }
+
+    const fileName = outFile && modes.length === 1 ? outFile : `fixed_rack_${mode}_${budget}.json`;
+    writeFileSync(resolve(RESULTS_DIR, fileName), JSON.stringify(rows, null, 2));
+
+    const avg = (k, d3 = false) => {
+      const v = rows.reduce((s, x) => s + x.disjointStereo[k], 0) / rows.length;
+      return d3 ? v.toFixed(3) : v.toFixed(2);
+    };
+    console.log(`\nSUMMARY (${mode.toUpperCase()}, ${rows.length} tasks): MR-STFT=${avg('mrStftDb')} dB | LT-Spec=${avg('ltSpecDb')} dB | LogMel*=${avg('logMelL1Db')} dB | MFCC*=${avg('mfccL2')} | EnvRMS*=${avg('envRmsL1Db')} dB | DR-Err*=${avg('dynRangeErrDb')} dB | LRCorr*=${avg('stereoCorrErr', true)}`);
+  }
   await shutdownSandbox();
 }

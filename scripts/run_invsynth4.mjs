@@ -260,9 +260,25 @@ async function runSynthJob({spec, task, tgtData, fitBundle, targetFp}) {
 }
 
 async function main() {
+  if (process.argv.includes('-h') || process.argv.includes('--help')) {
+    console.log(`InvSynth-4 Cross-Modal Zero-Hint Polyphonic Synthesizer Runner
+
+Usage:
+  node scripts/run_invsynth4.mjs [--specs <s1,s2,...>] [--out <filename.jsonl>]
+
+Options:
+  --specs <list>           Comma-separated specs (default: astra:audio_only,deepseek:bilevel_text,astra:bilevel_audio)
+  --out <filename.jsonl>   Output JSONL filename inside results/ (default: invsynth4_run.jsonl)
+  -h, --help               Show this help message`);
+    return;
+  }
   mkdirSync(RESULTS_DIR, {recursive: true});
   const outArgIdx = process.argv.indexOf('--out');
-  const outName = outArgIdx >= 0 && process.argv[outArgIdx + 1] ? process.argv[outArgIdx + 1] : 'invsynth4_clean_results.jsonl';
+  const outName = outArgIdx >= 0 && process.argv[outArgIdx + 1] ? process.argv[outArgIdx + 1] : 'invsynth4_run.jsonl';
+  const specsArgIdx = process.argv.indexOf('--specs');
+  const specs = specsArgIdx >= 0 && process.argv[specsArgIdx + 1]
+    ? process.argv[specsArgIdx + 1].split(',').map(s => s.trim()).filter(Boolean)
+    : ['astra:audio_only', 'deepseek:bilevel_text', 'astra:bilevel_audio'];
   const outPath = resolve(RESULTS_DIR, outName);
   writeFileSync(outPath, '');
 
@@ -274,7 +290,6 @@ async function main() {
     prep.push({task, tgtData, fitBundle, targetFp});
   }
 
-  const specs = ['astra:audio_only', 'deepseek:bilevel_text', 'astra:bilevel_audio'];
   const jobs = [];
   for (const spec of specs) for (const item of prep) jobs.push({spec, ...item});
 
