@@ -1,0 +1,555 @@
+{
+  "p1_computeMatched9Round": [
+    {
+      "taskId": "afx_01_warm_asym_drive",
+      "maxRounds": 9,
+      "totalTok": 1886,
+      "totalWallSec": 49.11,
+      "bestHeldOut": {
+        "mrStftDb": 5.63,
+        "ltSpecDb": 4.92,
+        "modErr": 0.9,
+        "stereoErr": 0.17,
+        "logMelL1Db": 5.16,
+        "mfccL2": 24.2,
+        "envRmsL1Db": 3.76,
+        "dynRangeErrDb": 1.49,
+        "stereoCorrErr": 0.221
+      },
+      "roundTrace": [
+        {
+          "r": 1,
+          "refMR": 6.01,
+          "disjMR": 5.66,
+          "disjLogMel": 5.24,
+          "wallSec": 6.37
+        },
+        {
+          "r": 2,
+          "refMR": 6.24,
+          "disjMR": 6.01,
+          "disjLogMel": 5.6,
+          "wallSec": 11.3
+        },
+        {
+          "r": 3,
+          "refMR": 5.8,
+          "disjMR": 5.69,
+          "disjLogMel": 5.23,
+          "wallSec": 16.08
+        },
+        {
+          "r": 4,
+          "refMR": 5.99,
+          "disjMR": 5.59,
+          "disjLogMel": 5.09,
+          "wallSec": 20.99
+        },
+        {
+          "r": 5,
+          "refMR": 5.97,
+          "disjMR": 5.94,
+          "disjLogMel": 5.52,
+          "wallSec": 26.85
+        },
+        {
+          "r": 6,
+          "refMR": 5.91,
+          "disjMR": 5.63,
+          "disjLogMel": 5.16,
+          "wallSec": 31.9
+        },
+        {
+          "r": 7,
+          "refMR": 5.87,
+          "disjMR": 5.72,
+          "disjLogMel": 5.27,
+          "wallSec": 37.66
+        },
+        {
+          "r": 8,
+          "refMR": 5.94,
+          "disjMR": 5.69,
+          "disjLogMel": 5.24,
+          "wallSec": 43.1
+        },
+        {
+          "r": 9,
+          "refMR": 5.98,
+          "disjMR": 5.94,
+          "disjLogMel": 5.53,
+          "wallSec": 49.11
+        }
+      ]
+    },
+    {
+      "taskId": "afx_04_haas_widener_scoop",
+      "maxRounds": 9,
+      "totalTok": 1368,
+      "totalWallSec": 42.05,
+      "bestHeldOut": {
+        "mrStftDb": 5.79,
+        "ltSpecDb": 5.17,
+        "modErr": 1.43,
+        "stereoErr": 0.26,
+        "logMelL1Db": 5.51,
+        "mfccL2": 26.69,
+        "envRmsL1Db": 3.41,
+        "dynRangeErrDb": 1.41,
+        "stereoCorrErr": 0.288
+      },
+      "roundTrace": [
+        {
+          "r": 1,
+          "refMR": 5.31,
+          "disjMR": 6.02,
+          "disjLogMel": 5.85,
+          "wallSec": 4.16
+        },
+        {
+          "r": 2,
+          "refMR": 5.97,
+          "disjMR": 6.9,
+          "disjLogMel": 6.81,
+          "wallSec": 8.07
+        },
+        {
+          "r": 3,
+          "refMR": 6.25,
+          "disjMR": 6.3,
+          "disjLogMel": 5.76,
+          "wallSec": 14.05
+        },
+        {
+          "r": 4,
+          "refMR": 5.37,
+          "disjMR": 5.79,
+          "disjLogMel": 5.51,
+          "wallSec": 17.94
+        },
+        {
+          "r": 5,
+          "refMR": 6.27,
+          "disjMR": 5.73,
+          "disjLogMel": 5.17,
+          "wallSec": 23.57
+        },
+        {
+          "r": 6,
+          "refMR": 5.75,
+          "disjMR": 6.56,
+          "disjLogMel": 6.43,
+          "wallSec": 28.94
+        },
+        {
+          "r": 7,
+          "refMR": 5.83,
+          "disjMR": 5.62,
+          "disjLogMel": 5.1,
+          "wallSec": 33.31
+        },
+        {
+          "r": 8,
+          "refMR": 5.84,
+          "disjMR": 6.26,
+          "disjLogMel": 5.95,
+          "wallSec": 38.02
+        },
+        {
+          "r": 9,
+          "refMR": 6.6,
+          "disjMR": 6.73,
+          "disjLogMel": 6.44,
+          "wallSec": 42.05
+        }
+      ]
+    },
+    {
+      "taskId": "afx_09_sat_lpf_asym_delay",
+      "maxRounds": 9,
+      "totalTok": 1497,
+      "totalWallSec": 44.54,
+      "bestHeldOut": {
+        "mrStftDb": 4.99,
+        "ltSpecDb": 1.95,
+        "modErr": 1.11,
+        "stereoErr": 0.1,
+        "logMelL1Db": 4.02,
+        "mfccL2": 16.93,
+        "envRmsL1Db": 1.72,
+        "dynRangeErrDb": 1.83,
+        "stereoCorrErr": 0.127
+      },
+      "roundTrace": [
+        {
+          "r": 1,
+          "refMR": 4.99,
+          "disjMR": 4.99,
+          "disjLogMel": 4.02,
+          "wallSec": 7.07
+        },
+        {
+          "r": 2,
+          "refMR": 5.69,
+          "disjMR": 6.31,
+          "disjLogMel": 5.55,
+          "wallSec": 11.76
+        },
+        {
+          "r": 3,
+          "refMR": 5.42,
+          "disjMR": 5.65,
+          "disjLogMel": 4.87,
+          "wallSec": 16.87
+        },
+        {
+          "r": 4,
+          "refMR": 5.83,
+          "disjMR": 6.13,
+          "disjLogMel": 5.47,
+          "wallSec": 21.22
+        },
+        {
+          "r": 5,
+          "refMR": 5.33,
+          "disjMR": 5.71,
+          "disjLogMel": 4.9,
+          "wallSec": 25.5
+        },
+        {
+          "r": 6,
+          "refMR": 5.62,
+          "disjMR": 5.85,
+          "disjLogMel": 5.18,
+          "wallSec": 30.23
+        },
+        {
+          "r": 7,
+          "refMR": 5.47,
+          "disjMR": 5.71,
+          "disjLogMel": 5.01,
+          "wallSec": 34.53
+        },
+        {
+          "r": 8,
+          "refMR": 5.39,
+          "disjMR": 5.69,
+          "disjLogMel": 5.01,
+          "wallSec": 39.76
+        },
+        {
+          "r": 9,
+          "refMR": 5.34,
+          "disjMR": 5.58,
+          "disjLogMel": 4.82,
+          "wallSec": 44.54
+        }
+      ]
+    },
+    {
+      "taskId": "afx_11_bbjs_comp_fuzz_eq",
+      "maxRounds": 9,
+      "totalTok": 1397,
+      "totalWallSec": 42.37,
+      "bestHeldOut": {
+        "mrStftDb": 6.36,
+        "ltSpecDb": 6.19,
+        "modErr": 1.04,
+        "stereoErr": 0.04,
+        "logMelL1Db": 6.16,
+        "mfccL2": 27.59,
+        "envRmsL1Db": 5.93,
+        "dynRangeErrDb": 4.73,
+        "stereoCorrErr": 0.049
+      },
+      "roundTrace": [
+        {
+          "r": 1,
+          "refMR": 6.41,
+          "disjMR": 6.44,
+          "disjLogMel": 6,
+          "wallSec": 5.06
+        },
+        {
+          "r": 2,
+          "refMR": 6.48,
+          "disjMR": 7.97,
+          "disjLogMel": 7.64,
+          "wallSec": 9.45
+        },
+        {
+          "r": 3,
+          "refMR": 8.26,
+          "disjMR": 10.21,
+          "disjLogMel": 10.31,
+          "wallSec": 14.34
+        },
+        {
+          "r": 4,
+          "refMR": 6.01,
+          "disjMR": 7.37,
+          "disjLogMel": 6.87,
+          "wallSec": 19.34
+        },
+        {
+          "r": 5,
+          "refMR": 5.72,
+          "disjMR": 7.6,
+          "disjLogMel": 7.32,
+          "wallSec": 23.15
+        },
+        {
+          "r": 6,
+          "refMR": 5.71,
+          "disjMR": 7.35,
+          "disjLogMel": 7.13,
+          "wallSec": 27.55
+        },
+        {
+          "r": 7,
+          "refMR": 5.75,
+          "disjMR": 6.95,
+          "disjLogMel": 6.78,
+          "wallSec": 32.51
+        },
+        {
+          "r": 8,
+          "refMR": 5.55,
+          "disjMR": 6.77,
+          "disjLogMel": 6.54,
+          "wallSec": 37.18
+        },
+        {
+          "r": 9,
+          "refMR": 5.53,
+          "disjMR": 6.36,
+          "disjLogMel": 6.16,
+          "wallSec": 42.37
+        }
+      ]
+    }
+  ],
+  "p2_heavy6StageBoundary": [
+    {
+      "taskId": "heavy_01_6stage_chorus_reverb",
+      "bypass": {
+        "mrStftDb": 8.07,
+        "logMelL1Db": 6.88
+      },
+      "stito_540": {
+        "mrStftDb": 4.84,
+        "ltSpecDb": 3.11,
+        "modErr": 0.77,
+        "stereoErr": 0.07,
+        "logMelL1Db": 3.76,
+        "mfccL2": 18.16,
+        "envRmsL1Db": 2.79,
+        "dynRangeErrDb": 0.74,
+        "stereoCorrErr": 0.076
+      },
+      "stito_optMs": 80990,
+      "astra_audio3": {
+        "mrStftDb": 7.86,
+        "ltSpecDb": 5.18,
+        "modErr": 1.83,
+        "stereoErr": 0.06,
+        "logMelL1Db": 6.63,
+        "mfccL2": 33.61,
+        "envRmsL1Db": 3.68,
+        "dynRangeErrDb": 8.2,
+        "stereoCorrErr": 0.058
+      },
+      "astra_audio3_trace": [
+        {
+          "r": 1,
+          "compileErr": "ERROR : sequential composition A:B\nThe number of outputs [2] of A must be equal to the number of inputs [1] of B\n\nHere  "
+        },
+        {
+          "r": 2,
+          "refMR": 8.68,
+          "disjMR": 7.86,
+          "disjLogMel": 6.63,
+          "wallSec": 17.43
+        },
+        {
+          "r": 3,
+          "refMR": 9.67,
+          "disjMR": 9.84,
+          "disjLogMel": 9.85,
+          "wallSec": 26.44
+        }
+      ],
+      "deepseek_bilevel_text": null,
+      "deepseek_sliders": 0,
+      "deepseek_trace": [
+        {
+          "outer": 1,
+          "error": "No Faust code block found. Return ONLY ```faust ... ```."
+        },
+        {
+          "outer": 2,
+          "error": "No Faust code block found. Return ONLY ```faust ... ```."
+        },
+        {
+          "outer": 3,
+          "error": "Compile/eval failed:\nERROR : sequential composition A:B\nThe number of outputs [1] of A must be equal to the number of inputs [4] of B\n\nHere "
+        }
+      ],
+      "astra_bilevel_audio": {
+        "mrStftDb": 6.7,
+        "ltSpecDb": 2.84,
+        "modErr": 0.89,
+        "stereoErr": 0.22,
+        "logMelL1Db": 5.05,
+        "mfccL2": 23.67,
+        "envRmsL1Db": 1.51,
+        "dynRangeErrDb": 1.36,
+        "stereoCorrErr": 0.207
+      },
+      "astra_sliders": 22,
+      "astra_trace": [
+        {
+          "outer": 1,
+          "sliders": 22,
+          "refMR": 6.87,
+          "disjMR": 6.7,
+          "disjLogMel": 5.05
+        },
+        {
+          "outer": 2,
+          "sliders": 22,
+          "refMR": 6.84,
+          "disjMR": 6.69,
+          "disjLogMel": 5.06
+        },
+        {
+          "outer": 3,
+          "sliders": 22,
+          "refMR": 6.97,
+          "disjMR": 6.82,
+          "disjLogMel": 5.19
+        }
+      ]
+    },
+    {
+      "taskId": "heavy_02_6stage_crush_delay_rev",
+      "bypass": {
+        "mrStftDb": 11.19,
+        "logMelL1Db": 10.37
+      },
+      "stito_540": {
+        "mrStftDb": 3.96,
+        "ltSpecDb": 1.56,
+        "modErr": 0.65,
+        "stereoErr": 0.06,
+        "logMelL1Db": 3.49,
+        "mfccL2": 15.88,
+        "envRmsL1Db": 1.15,
+        "dynRangeErrDb": 1.04,
+        "stereoCorrErr": 0.078
+      },
+      "stito_optMs": 79875,
+      "astra_audio3": {
+        "mrStftDb": 7.67,
+        "ltSpecDb": 5.23,
+        "modErr": 1.43,
+        "stereoErr": 0.11,
+        "logMelL1Db": 6.67,
+        "mfccL2": 27.97,
+        "envRmsL1Db": 4.89,
+        "dynRangeErrDb": 6.35,
+        "stereoCorrErr": 0.125
+      },
+      "astra_audio3_trace": [
+        {
+          "r": 1,
+          "refMR": 10.01,
+          "disjMR": 7.83,
+          "disjLogMel": 6.68,
+          "wallSec": 11.8
+        },
+        {
+          "r": 2,
+          "refMR": 8.26,
+          "disjMR": 7.67,
+          "disjLogMel": 6.67,
+          "wallSec": 20.08
+        },
+        {
+          "r": 3,
+          "refMR": 8.6,
+          "disjMR": 7.06,
+          "disjLogMel": 6.02,
+          "wallSec": 28.86
+        }
+      ],
+      "deepseek_bilevel_text": {
+        "mrStftDb": 6.64,
+        "ltSpecDb": 3.78,
+        "modErr": 0.79,
+        "stereoErr": 0.11,
+        "logMelL1Db": 5.66,
+        "mfccL2": 22.95,
+        "envRmsL1Db": 2.81,
+        "dynRangeErrDb": 1.63,
+        "stereoCorrErr": 0.143
+      },
+      "deepseek_sliders": 15,
+      "deepseek_trace": [
+        {
+          "outer": 1,
+          "sliders": 15,
+          "refMR": 6.7,
+          "disjMR": 6.93,
+          "disjLogMel": 6.4
+        },
+        {
+          "outer": 2,
+          "sliders": 15,
+          "refMR": 5.72,
+          "disjMR": 6.64,
+          "disjLogMel": 5.66
+        },
+        {
+          "outer": 3,
+          "error": "Compile/eval failed:\nERROR : sequential composition A:B\nThe number of outputs [2] of A must be equal to the number of inputs [1] of B\n\nHere "
+        }
+      ],
+      "astra_bilevel_audio": {
+        "mrStftDb": 6.2,
+        "ltSpecDb": 3.04,
+        "modErr": 0.9,
+        "stereoErr": 0.43,
+        "logMelL1Db": 5.09,
+        "mfccL2": 20.2,
+        "envRmsL1Db": 2,
+        "dynRangeErrDb": 1.18,
+        "stereoCorrErr": 0.53
+      },
+      "astra_sliders": 22,
+      "astra_trace": [
+        {
+          "outer": 1,
+          "sliders": 22,
+          "refMR": 5.71,
+          "disjMR": 6.11,
+          "disjLogMel": 5.16
+        },
+        {
+          "outer": 2,
+          "sliders": 22,
+          "refMR": 5.75,
+          "disjMR": 6.15,
+          "disjLogMel": 5.1
+        },
+        {
+          "outer": 3,
+          "sliders": 22,
+          "refMR": 5.69,
+          "disjMR": 6.2,
+          "disjLogMel": 5.09
+        }
+      ]
+    }
+  ]
+}

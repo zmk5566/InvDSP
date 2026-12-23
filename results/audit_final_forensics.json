@@ -1,0 +1,269 @@
+{
+  "blAudit": [
+    {
+      "taskId": "afx_01_warm_asym_drive",
+      "totalParams": 16,
+      "activeParams": 12,
+      "fullOptEvalMs": 145.08
+    },
+    {
+      "taskId": "afx_03_resonant_tilt_eq",
+      "totalParams": 15,
+      "activeParams": 13,
+      "fullOptEvalMs": 140.03
+    },
+    {
+      "taskId": "afx_02_lofi_bitcrush_bp",
+      "totalParams": 16,
+      "activeParams": 16,
+      "fullOptEvalMs": 138.47
+    },
+    {
+      "taskId": "afx_06_multiband_dynamics",
+      "totalParams": 15,
+      "activeParams": 15,
+      "fullOptEvalMs": 139.73
+    },
+    {
+      "taskId": "afx_05_punchy_bus_comp",
+      "totalParams": 16,
+      "activeParams": 16,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_04_haas_widener_scoop",
+      "totalParams": 16,
+      "activeParams": 14,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_07_stereo_tremolo_tone",
+      "totalParams": 14,
+      "activeParams": 14,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_09_sat_lpf_asym_delay",
+      "totalParams": 16,
+      "activeParams": 12,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_08_quad_chorus_warm",
+      "totalParams": 16,
+      "activeParams": 16,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_11_bbjs_comp_fuzz_eq",
+      "totalParams": 16,
+      "activeParams": 16,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_10_dark_hall_reverb",
+      "totalParams": 16,
+      "activeParams": 16,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_12_bbjs_tilt_pingpong",
+      "totalParams": 16,
+      "activeParams": 16,
+      "fullOptEvalMs": null
+    }
+  ],
+  "crdAudit": [
+    {
+      "taskId": "afx_01_warm_asym_drive",
+      "totalParams": 23,
+      "activeParams": 23,
+      "fullOptEvalMs": 162.38
+    },
+    {
+      "taskId": "afx_02_lofi_bitcrush_bp",
+      "totalParams": 23,
+      "activeParams": 23,
+      "fullOptEvalMs": 156.96
+    },
+    {
+      "taskId": "afx_03_resonant_tilt_eq",
+      "totalParams": 23,
+      "activeParams": 20,
+      "fullOptEvalMs": 171.21
+    },
+    {
+      "taskId": "afx_04_haas_widener_scoop",
+      "totalParams": 23,
+      "activeParams": 23,
+      "fullOptEvalMs": 164.18
+    },
+    {
+      "taskId": "afx_05_punchy_bus_comp",
+      "totalParams": 23,
+      "activeParams": 17,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_06_multiband_dynamics",
+      "totalParams": 23,
+      "activeParams": 19,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_07_stereo_tremolo_tone",
+      "totalParams": 23,
+      "activeParams": 20,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_08_quad_chorus_warm",
+      "totalParams": 23,
+      "activeParams": 21,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_09_sat_lpf_asym_delay",
+      "totalParams": 23,
+      "activeParams": 20,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_10_dark_hall_reverb",
+      "totalParams": 23,
+      "activeParams": 15,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_11_bbjs_comp_fuzz_eq",
+      "totalParams": 23,
+      "activeParams": 20,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_12_bbjs_tilt_pingpong",
+      "totalParams": 23,
+      "activeParams": 23,
+      "fullOptEvalMs": null
+    }
+  ],
+  "cmaAudit": [
+    {
+      "taskId": "afx_01_warm_asym_drive",
+      "totalParams": 23,
+      "activeParams": 21,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_02_lofi_bitcrush_bp",
+      "totalParams": 23,
+      "activeParams": 22,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_03_resonant_tilt_eq",
+      "totalParams": 23,
+      "activeParams": 21,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_04_haas_widener_scoop",
+      "totalParams": 23,
+      "activeParams": 22,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_05_punchy_bus_comp",
+      "totalParams": 23,
+      "activeParams": 18,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_06_multiband_dynamics",
+      "totalParams": 23,
+      "activeParams": 16,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_07_stereo_tremolo_tone",
+      "totalParams": 23,
+      "activeParams": 20,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_08_quad_chorus_warm",
+      "totalParams": 23,
+      "activeParams": 21,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_09_sat_lpf_asym_delay",
+      "totalParams": 23,
+      "activeParams": 23,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_10_dark_hall_reverb",
+      "totalParams": 23,
+      "activeParams": 17,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_11_bbjs_comp_fuzz_eq",
+      "totalParams": 23,
+      "activeParams": 19,
+      "fullOptEvalMs": null
+    },
+    {
+      "taskId": "afx_12_bbjs_tilt_pingpong",
+      "totalParams": 23,
+      "activeParams": 21,
+      "fullOptEvalMs": null
+    }
+  ],
+  "summary": {
+    "blSummary": {
+      "meanAct": 14.67,
+      "meanTot": 15.67,
+      "pct": 93.62,
+      "fullOptEvalMs": 140.83,
+      "est180Sec": 25.35
+    },
+    "crdSummary": {
+      "meanAct": 20.33,
+      "meanTot": 23,
+      "pct": 88.41,
+      "fullOptEvalMs": 163.68,
+      "est540Sec": 88.39
+    },
+    "cmaSummary": {
+      "meanAct": 20.08,
+      "meanTot": 23,
+      "pct": 87.32
+    }
+  },
+  "afx08OraclePhase": {
+    "phase90": {
+      "mrStftDb": 5.82,
+      "ltSpecDb": 1.1,
+      "modErr": 1.23,
+      "stereoErr": 0.04,
+      "logMelL1Db": 3.98,
+      "mfccL2": 15.84,
+      "envRmsL1Db": 1.16,
+      "dynRangeErrDb": 0.34,
+      "stereoCorrErr": 0.043
+    },
+    "phase180": {
+      "mrStftDb": 6.39,
+      "ltSpecDb": 1.4,
+      "modErr": 1.37,
+      "stereoErr": 0.04,
+      "logMelL1Db": 4.42,
+      "mfccL2": 16.79,
+      "envRmsL1Db": 1.4,
+      "dynRangeErrDb": 0.32,
+      "stereoCorrErr": 0.046
+    }
+  }
+}

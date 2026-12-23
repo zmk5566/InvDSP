@@ -1,0 +1,194 @@
+[
+  {
+    "baseline": "fixed_subtractive_540",
+    "taskId": "syn_01_subtractive_acid",
+    "architecture": "subtractive_filter_env",
+    "budget": 540,
+    "sliderCount": 17,
+    "optMs": 67444,
+    "fitInitMR": 5.98,
+    "fitBestMR": 4.03,
+    "heldOut": {
+      "mrStftDb": 5.14,
+      "ltSpecDb": 2.16,
+      "logMelL1Db": 4.41,
+      "mfccL2": 21.19,
+      "envRmsL1Db": 2.15,
+      "dynRangeErrDb": 2.26,
+      "stereoCorrErr": 0
+    },
+    "heldOutPerSeq": [
+      {
+        "seq": "heldout_melody",
+        "finite": true,
+        "mrStftDb": 4.72,
+        "ltSpecDb": 1.74,
+        "modErr": 0.47,
+        "stereoErr": 0,
+        "logMelL1Db": 4.3,
+        "mfccL2": 20.23,
+        "envRmsL1Db": 1.52,
+        "dynRangeErrDb": 0.71,
+        "stereoCorrErr": 0
+      },
+      {
+        "seq": "heldout_chords",
+        "finite": true,
+        "mrStftDb": 5.55,
+        "ltSpecDb": 2.58,
+        "modErr": 0.97,
+        "stereoErr": 0,
+        "logMelL1Db": 4.52,
+        "mfccL2": 22.15,
+        "envRmsL1Db": 2.77,
+        "dynRangeErrDb": 3.82,
+        "stereoCorrErr": 0
+      }
+    ],
+    "patchedCode": "\nimport(\"stdfaust.lib\");\ndeclare name \"Fixed Subtractive Uber-Synth\";\n\nfreq = hslider(\"freq\", 440, 20, 20000, 0.01);\ngain = hslider(\"gain\", 0.5, 0, 1, 0.01);\ngate = button(\"gate\");\n\nwaveMix  = hslider(\"Wave Mix\", 0.079689, 0.0, 1.0, 0.01);\npw       = hslider(\"Pulse Width\", 0.42925, 0.1, 0.5, 0.01);\nsubMix   = hslider(\"Sub Sine Mix\", 0, 0.0, 1.0, 0.01);\ndetCents = hslider(\"Unison Cents\", 0.15224, 0.0, 30.0, 0.05);\nwidth    = hslider(\"Stereo Width\", 0, 0.0, 1.0, 0.01);\n\nbaseCut  = hslider(\"Base Cutoff Hz\", 1102.7, 80, 10000, 1);\nkeyTrk   = hslider(\"Filter KeyTrack\", 0.71735, 0.0, 2.0, 0.01);\nfEnvHz   = hslider(\"Filter Env Hz\", 2982.7, 0, 10000, 1);\nfDec     = hslider(\"Filter Decay s\", 0.16768, 0.01, 1.2, 0.001);\nfSus     = hslider(\"Filter Sustain\", 0.099101, 0.0, 1.0, 0.01);\nq        = hslider(\"Filter Q\", 1.9578, 0.5, 8.0, 0.01);\ndrive    = hslider(\"Sat Drive\", 1.1198, 0.5, 6.0, 0.05);\n\nampAtk   = hslider(\"Amp Attack s\", 0.0015903, 0.001, 0.5, 0.001);\nampDec   = hslider(\"Amp Decay s\", 0.71499, 0.01, 1.5, 0.001);\nampSus   = hslider(\"Amp Sustain\", 0.36023, 0.0, 1.0, 0.01);\nampRel   = hslider(\"Amp Release s\", 0.13215, 0.01, 1.2, 0.001);\noutLvl   = hslider(\"Output Level\", 0.42014, 0.05, 1.2, 0.01);\n\nampEnv  = en.adsr(ampAtk, ampDec, ampSus, ampRel, gate);\nfiltEnv = en.adsr(0.004, fDec, fSus, ampRel, gate);\n\nratio = pow(2.0, detCents / 1200.0);\nosc(f) = (1.0 - waveMix) * os.sawtooth(f) + waveMix * os.pulsetrain(f, pw) + subMix * os.osc(f);\nc = osc(freq);\ndn = osc(freq / ratio);\nup = osc(freq * ratio);\n\nlIn = 0.4 * c + (0.3 + 0.3 * width) * dn + (0.3 - 0.3 * width) * up;\nrIn = 0.4 * c + (0.3 - 0.3 * width) * dn + (0.3 + 0.3 * width) * up;\n\ncut = min(0.45 * ma.SR, max(40.0, baseCut * pow(freq / 440.0, keyTrk) + fEnvHz * filtEnv));\nvoice(x) = x : fi.resonlp(cut, q, 1.0) : *(drive) : ma.tanh : *(ampEnv * gain * outLvl);\nprocess = voice(lIn), voice(rIn);\n"
+  },
+  {
+    "baseline": "fixed_subtractive_540",
+    "taskId": "syn_02_fm_bell_ep",
+    "architecture": "fm_synthesis",
+    "budget": 540,
+    "sliderCount": 17,
+    "optMs": 76020,
+    "fitInitMR": 12.94,
+    "fitBestMR": 11.54,
+    "heldOut": {
+      "mrStftDb": 11.38,
+      "ltSpecDb": 9.09,
+      "logMelL1Db": 11.03,
+      "mfccL2": 47.87,
+      "envRmsL1Db": 4.81,
+      "dynRangeErrDb": 7.41,
+      "stereoCorrErr": 0.951
+    },
+    "heldOutPerSeq": [
+      {
+        "seq": "heldout_melody",
+        "finite": true,
+        "mrStftDb": 11.79,
+        "ltSpecDb": 10.42,
+        "modErr": 1.88,
+        "stereoErr": 0.98,
+        "logMelL1Db": 11.08,
+        "mfccL2": 40.66,
+        "envRmsL1Db": 4.29,
+        "dynRangeErrDb": 6.64,
+        "stereoCorrErr": 0.975
+      },
+      {
+        "seq": "heldout_chords",
+        "finite": true,
+        "mrStftDb": 10.97,
+        "ltSpecDb": 7.77,
+        "modErr": 3.65,
+        "stereoErr": 0.93,
+        "logMelL1Db": 10.97,
+        "mfccL2": 55.08,
+        "envRmsL1Db": 5.32,
+        "dynRangeErrDb": 8.19,
+        "stereoCorrErr": 0.927
+      }
+    ],
+    "patchedCode": "\nimport(\"stdfaust.lib\");\ndeclare name \"Fixed Subtractive Uber-Synth\";\n\nfreq = hslider(\"freq\", 440, 20, 20000, 0.01);\ngain = hslider(\"gain\", 0.5, 0, 1, 0.01);\ngate = button(\"gate\");\n\nwaveMix  = hslider(\"Wave Mix\", 0.25437, 0.0, 1.0, 0.01);\npw       = hslider(\"Pulse Width\", 0.4751, 0.1, 0.5, 0.01);\nsubMix   = hslider(\"Sub Sine Mix\", 0, 0.0, 1.0, 0.01);\ndetCents = hslider(\"Unison Cents\", 0, 0.0, 30.0, 0.05);\nwidth    = hslider(\"Stereo Width\", 0, 0.0, 1.0, 0.01);\n\nbaseCut  = hslider(\"Base Cutoff Hz\", 4838.2, 80, 10000, 1);\nkeyTrk   = hslider(\"Filter KeyTrack\", 1.3074, 0.0, 2.0, 0.01);\nfEnvHz   = hslider(\"Filter Env Hz\", 5527.5, 0, 10000, 1);\nfDec     = hslider(\"Filter Decay s\", 0.81699, 0.01, 1.2, 0.001);\nfSus     = hslider(\"Filter Sustain\", 0.089721, 0.0, 1.0, 0.01);\nq        = hslider(\"Filter Q\", 3.164, 0.5, 8.0, 0.01);\ndrive    = hslider(\"Sat Drive\", 1.0037, 0.5, 6.0, 0.05);\n\nampAtk   = hslider(\"Amp Attack s\", 0.001, 0.001, 0.5, 0.001);\nampDec   = hslider(\"Amp Decay s\", 0.23932, 0.01, 1.5, 0.001);\nampSus   = hslider(\"Amp Sustain\", 0.40656, 0.0, 1.0, 0.01);\nampRel   = hslider(\"Amp Release s\", 0.48739, 0.01, 1.2, 0.001);\noutLvl   = hslider(\"Output Level\", 0.36, 0.05, 1.2, 0.01);\n\nampEnv  = en.adsr(ampAtk, ampDec, ampSus, ampRel, gate);\nfiltEnv = en.adsr(0.004, fDec, fSus, ampRel, gate);\n\nratio = pow(2.0, detCents / 1200.0);\nosc(f) = (1.0 - waveMix) * os.sawtooth(f) + waveMix * os.pulsetrain(f, pw) + subMix * os.osc(f);\nc = osc(freq);\ndn = osc(freq / ratio);\nup = osc(freq * ratio);\n\nlIn = 0.4 * c + (0.3 + 0.3 * width) * dn + (0.3 - 0.3 * width) * up;\nrIn = 0.4 * c + (0.3 - 0.3 * width) * dn + (0.3 + 0.3 * width) * up;\n\ncut = min(0.45 * ma.SR, max(40.0, baseCut * pow(freq / 440.0, keyTrk) + fEnvHz * filtEnv));\nvoice(x) = x : fi.resonlp(cut, q, 1.0) : *(drive) : ma.tanh : *(ampEnv * gain * outLvl);\nprocess = voice(lIn), voice(rIn);\n"
+  },
+  {
+    "baseline": "fixed_subtractive_540",
+    "taskId": "syn_03_karplus_pluck",
+    "architecture": "physical_modeling_waveguide",
+    "budget": 540,
+    "sliderCount": 17,
+    "optMs": 92092,
+    "fitInitMR": 9,
+    "fitBestMR": 6.98,
+    "heldOut": {
+      "mrStftDb": 6.57,
+      "ltSpecDb": 4.06,
+      "logMelL1Db": 5.72,
+      "mfccL2": 23.12,
+      "envRmsL1Db": 3.03,
+      "dynRangeErrDb": 7.54,
+      "stereoCorrErr": 0
+    },
+    "heldOutPerSeq": [
+      {
+        "seq": "heldout_melody",
+        "finite": true,
+        "mrStftDb": 6.38,
+        "ltSpecDb": 3.98,
+        "modErr": 0.9,
+        "stereoErr": 0,
+        "logMelL1Db": 5.75,
+        "mfccL2": 20.31,
+        "envRmsL1Db": 4.54,
+        "dynRangeErrDb": 12.59,
+        "stereoCorrErr": 0
+      },
+      {
+        "seq": "heldout_chords",
+        "finite": true,
+        "mrStftDb": 6.77,
+        "ltSpecDb": 4.13,
+        "modErr": 0.83,
+        "stereoErr": 0,
+        "logMelL1Db": 5.68,
+        "mfccL2": 25.93,
+        "envRmsL1Db": 1.52,
+        "dynRangeErrDb": 2.49,
+        "stereoCorrErr": 0
+      }
+    ],
+    "patchedCode": "\nimport(\"stdfaust.lib\");\ndeclare name \"Fixed Subtractive Uber-Synth\";\n\nfreq = hslider(\"freq\", 440, 20, 20000, 0.01);\ngain = hslider(\"gain\", 0.5, 0, 1, 0.01);\ngate = button(\"gate\");\n\nwaveMix  = hslider(\"Wave Mix\", 0.2636, 0.0, 1.0, 0.01);\npw       = hslider(\"Pulse Width\", 0.48273, 0.1, 0.5, 0.01);\nsubMix   = hslider(\"Sub Sine Mix\", 0.59301, 0.0, 1.0, 0.01);\ndetCents = hslider(\"Unison Cents\", 0.11207, 0.0, 30.0, 0.05);\nwidth    = hslider(\"Stereo Width\", 0, 0.0, 1.0, 0.01);\n\nbaseCut  = hslider(\"Base Cutoff Hz\", 537.94, 80, 10000, 1);\nkeyTrk   = hslider(\"Filter KeyTrack\", 0, 0.0, 2.0, 0.01);\nfEnvHz   = hslider(\"Filter Env Hz\", 3118.6, 0, 10000, 1);\nfDec     = hslider(\"Filter Decay s\", 0.29898, 0.01, 1.2, 0.001);\nfSus     = hslider(\"Filter Sustain\", 0.029467, 0.0, 1.0, 0.01);\nq        = hslider(\"Filter Q\", 1.0137, 0.5, 8.0, 0.01);\ndrive    = hslider(\"Sat Drive\", 0.98381, 0.5, 6.0, 0.05);\n\nampAtk   = hslider(\"Amp Attack s\", 0.001, 0.001, 0.5, 0.001);\nampDec   = hslider(\"Amp Decay s\", 1.2295, 0.01, 1.5, 0.001);\nampSus   = hslider(\"Amp Sustain\", 0.15598, 0.0, 1.0, 0.01);\nampRel   = hslider(\"Amp Release s\", 0.1005, 0.01, 1.2, 0.001);\noutLvl   = hslider(\"Output Level\", 0.57924, 0.05, 1.2, 0.01);\n\nampEnv  = en.adsr(ampAtk, ampDec, ampSus, ampRel, gate);\nfiltEnv = en.adsr(0.004, fDec, fSus, ampRel, gate);\n\nratio = pow(2.0, detCents / 1200.0);\nosc(f) = (1.0 - waveMix) * os.sawtooth(f) + waveMix * os.pulsetrain(f, pw) + subMix * os.osc(f);\nc = osc(freq);\ndn = osc(freq / ratio);\nup = osc(freq * ratio);\n\nlIn = 0.4 * c + (0.3 + 0.3 * width) * dn + (0.3 - 0.3 * width) * up;\nrIn = 0.4 * c + (0.3 - 0.3 * width) * dn + (0.3 + 0.3 * width) * up;\n\ncut = min(0.45 * ma.SR, max(40.0, baseCut * pow(freq / 440.0, keyTrk) + fEnvHz * filtEnv));\nvoice(x) = x : fi.resonlp(cut, q, 1.0) : *(drive) : ma.tanh : *(ampEnv * gain * outLvl);\nprocess = voice(lIn), voice(rIn);\n"
+  },
+  {
+    "baseline": "fixed_subtractive_540",
+    "taskId": "syn_04_stereo_detune_pad",
+    "architecture": "stereo_detuned_pad",
+    "budget": 540,
+    "sliderCount": 17,
+    "optMs": 97845,
+    "fitInitMR": 6.88,
+    "fitBestMR": 4.66,
+    "heldOut": {
+      "mrStftDb": 4.96,
+      "ltSpecDb": 1.31,
+      "logMelL1Db": 4.16,
+      "mfccL2": 16.75,
+      "envRmsL1Db": 2.94,
+      "dynRangeErrDb": 3.51,
+      "stereoCorrErr": 0.393
+    },
+    "heldOutPerSeq": [
+      {
+        "seq": "heldout_melody",
+        "finite": true,
+        "mrStftDb": 4.54,
+        "ltSpecDb": 1.17,
+        "modErr": 4.57,
+        "stereoErr": 0.5,
+        "logMelL1Db": 4.07,
+        "mfccL2": 15.13,
+        "envRmsL1Db": 2.5,
+        "dynRangeErrDb": 1.38,
+        "stereoCorrErr": 0.396
+      },
+      {
+        "seq": "heldout_chords",
+        "finite": true,
+        "mrStftDb": 5.37,
+        "ltSpecDb": 1.45,
+        "modErr": 2.61,
+        "stereoErr": 0.49,
+        "logMelL1Db": 4.24,
+        "mfccL2": 18.37,
+        "envRmsL1Db": 3.37,
+        "dynRangeErrDb": 5.63,
+        "stereoCorrErr": 0.39
+      }
+    ],
+    "patchedCode": "\nimport(\"stdfaust.lib\");\ndeclare name \"Fixed Subtractive Uber-Synth\";\n\nfreq = hslider(\"freq\", 440, 20, 20000, 0.01);\ngain = hslider(\"gain\", 0.5, 0, 1, 0.01);\ngate = button(\"gate\");\n\nwaveMix  = hslider(\"Wave Mix\", 0.010153, 0.0, 1.0, 0.01);\npw       = hslider(\"Pulse Width\", 0.49605, 0.1, 0.5, 0.01);\nsubMix   = hslider(\"Sub Sine Mix\", 0.08, 0.0, 1.0, 0.01);\ndetCents = hslider(\"Unison Cents\", 0, 0.0, 30.0, 0.05);\nwidth    = hslider(\"Stereo Width\", 0, 0.0, 1.0, 0.01);\n\nbaseCut  = hslider(\"Base Cutoff Hz\", 1200, 80, 10000, 1);\nkeyTrk   = hslider(\"Filter KeyTrack\", 0, 0.0, 2.0, 0.01);\nfEnvHz   = hslider(\"Filter Env Hz\", 1345.5, 0, 10000, 1);\nfDec     = hslider(\"Filter Decay s\", 0.014077, 0.01, 1.2, 0.001);\nfSus     = hslider(\"Filter Sustain\", 0.18783, 0.0, 1.0, 0.01);\nq        = hslider(\"Filter Q\", 1, 0.5, 8.0, 0.01);\ndrive    = hslider(\"Sat Drive\", 1, 0.5, 6.0, 0.05);\n\nampAtk   = hslider(\"Amp Attack s\", 0.15439, 0.001, 0.5, 0.001);\nampDec   = hslider(\"Amp Decay s\", 1.1974, 0.01, 1.5, 0.001);\nampSus   = hslider(\"Amp Sustain\", 0.17769, 0.0, 1.0, 0.01);\nampRel   = hslider(\"Amp Release s\", 0.27629, 0.01, 1.2, 0.001);\noutLvl   = hslider(\"Output Level\", 0.32328, 0.05, 1.2, 0.01);\n\nampEnv  = en.adsr(ampAtk, ampDec, ampSus, ampRel, gate);\nfiltEnv = en.adsr(0.004, fDec, fSus, ampRel, gate);\n\nratio = pow(2.0, detCents / 1200.0);\nosc(f) = (1.0 - waveMix) * os.sawtooth(f) + waveMix * os.pulsetrain(f, pw) + subMix * os.osc(f);\nc = osc(freq);\ndn = osc(freq / ratio);\nup = osc(freq * ratio);\n\nlIn = 0.4 * c + (0.3 + 0.3 * width) * dn + (0.3 - 0.3 * width) * up;\nrIn = 0.4 * c + (0.3 - 0.3 * width) * dn + (0.3 + 0.3 * width) * up;\n\ncut = min(0.45 * ma.SR, max(40.0, baseCut * pow(freq / 440.0, keyTrk) + fEnvHz * filtEnv));\nvoice(x) = x : fi.resonlp(cut, q, 1.0) : *(drive) : ma.tanh : *(ampEnv * gain * outLvl);\nprocess = voice(lIn), voice(rIn);\n"
+  }
+]

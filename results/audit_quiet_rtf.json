@@ -1,0 +1,145 @@
+[
+  {
+    "taskId": "afx_01_warm_asym_drive",
+    "compileMs": 200.59,
+    "totalParams": 16,
+    "activeParams": 12,
+    "oneRenderMs": 109.77,
+    "est180EvalsSec": 19.76,
+    "est540EvalsSec": 59.27,
+    "rtf128Block": 0.048,
+    "rtfBatch": 0.0392
+  },
+  {
+    "taskId": "afx_03_resonant_tilt_eq",
+    "compileMs": 56.65,
+    "totalParams": 15,
+    "activeParams": 13,
+    "oneRenderMs": 101.17,
+    "est180EvalsSec": 18.21,
+    "est540EvalsSec": 54.63,
+    "rtf128Block": 0.0448,
+    "rtfBatch": 0.0361
+  },
+  {
+    "taskId": "afx_02_lofi_bitcrush_bp",
+    "compileMs": 57.84,
+    "totalParams": 16,
+    "activeParams": 16,
+    "oneRenderMs": 97.27,
+    "est180EvalsSec": 17.51,
+    "est540EvalsSec": 52.52,
+    "rtf128Block": 0.0431,
+    "rtfBatch": 0.0347
+  },
+  {
+    "taskId": "afx_06_multiband_dynamics",
+    "compileMs": 67.95,
+    "totalParams": 15,
+    "activeParams": 15,
+    "oneRenderMs": 104.47,
+    "est180EvalsSec": 18.8,
+    "est540EvalsSec": 56.41,
+    "rtf128Block": 0.0437,
+    "rtfBatch": 0.0373
+  },
+  {
+    "taskId": "afx_05_punchy_bus_comp",
+    "compileMs": 59.92,
+    "totalParams": 16,
+    "activeParams": 16,
+    "oneRenderMs": 103.06,
+    "est180EvalsSec": 18.55,
+    "est540EvalsSec": 55.65,
+    "rtf128Block": 0.0623,
+    "rtfBatch": 0.0368
+  },
+  {
+    "taskId": "afx_04_haas_widener_scoop",
+    "compileMs": 75.04,
+    "totalParams": 16,
+    "activeParams": 14,
+    "oneRenderMs": 111.74,
+    "est180EvalsSec": 20.11,
+    "est540EvalsSec": 60.34,
+    "rtf128Block": 0.0478,
+    "rtfBatch": 0.0399
+  },
+  {
+    "taskId": "afx_07_stereo_tremolo_tone",
+    "compileMs": 47.85,
+    "totalParams": 14,
+    "activeParams": 14,
+    "oneRenderMs": 105.78,
+    "est180EvalsSec": 19.04,
+    "est540EvalsSec": 57.12,
+    "rtf128Block": 0.0446,
+    "rtfBatch": 0.0378
+  },
+  {
+    "taskId": "afx_09_sat_lpf_asym_delay",
+    "compileMs": 69.53,
+    "totalParams": 16,
+    "activeParams": 12,
+    "oneRenderMs": 108.76,
+    "est180EvalsSec": 19.58,
+    "est540EvalsSec": 58.73,
+    "rtf128Block": 0.0451,
+    "rtfBatch": 0.0388
+  },
+  {
+    "taskId": "afx_08_quad_chorus_warm",
+    "compileMs": 67.09,
+    "totalParams": 16,
+    "activeParams": 16,
+    "oneRenderMs": 105.26,
+    "est180EvalsSec": 18.95,
+    "est540EvalsSec": 56.84,
+    "rtf128Block": 0.0459,
+    "rtfBatch": 0.0376
+  },
+  {
+    "taskId": "afx_11_bbjs_comp_fuzz_eq",
+    "compileMs": 61.51,
+    "totalParams": 16,
+    "activeParams": 16,
+    "oneRenderMs": 108.16,
+    "est180EvalsSec": 19.47,
+    "est540EvalsSec": 58.4,
+    "rtf128Block": 0.0454,
+    "rtfBatch": 0.0386
+  },
+  {
+    "taskId": "afx_10_dark_hall_reverb",
+    "compileMs": 94.62,
+    "totalParams": 16,
+    "activeParams": 16,
+    "oneRenderMs": 107.31,
+    "est180EvalsSec": 19.32,
+    "est540EvalsSec": 57.95,
+    "rtf128Block": 0.0468,
+    "rtfBatch": 0.0383
+  },
+  {
+    "taskId": "afx_12_bbjs_tilt_pingpong",
+    "compileMs": 66.34,
+    "totalParams": 16,
+    "activeParams": 16,
+    "oneRenderMs": 101.48,
+    "est180EvalsSec": 18.27,
+    "est540EvalsSec": 54.8,
+    "rtf128Block": 0.0444,
+    "rtfBatch": 0.0362
+  },
+  {
+    "taskId": "FIXED_UBER_CHAIN_23",
+    "compileMs": 143,
+    "totalParams": 23,
+    "activeParams": 11,
+    "oneRenderMs": 122.65,
+    "est180EvalsSec": 22.08,
+    "est540EvalsSec": 66.23,
+    "rtf128Block": 0.0512,
+    "rtfBatch": 0.0438
+  }
+]

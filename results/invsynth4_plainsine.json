@@ -1,0 +1,61 @@
+{
+  "tasks": [
+    {
+      "taskId": "syn_01_subtractive_acid",
+      "heldOut": {
+        "mrStftDb": 15.08,
+        "ltSpecDb": 13.11,
+        "logMelL1Db": 16.05,
+        "mfccL2": 62.63,
+        "envRmsL1Db": 3.45,
+        "dynRangeErrDb": 3.32,
+        "stereoCorrErr": 0
+      }
+    },
+    {
+      "taskId": "syn_02_fm_bell_ep",
+      "heldOut": {
+        "mrStftDb": 14.69,
+        "ltSpecDb": 14.22,
+        "logMelL1Db": 14.62,
+        "mfccL2": 42.97,
+        "envRmsL1Db": 6.73,
+        "dynRangeErrDb": 11.01,
+        "stereoCorrErr": 0.951
+      }
+    },
+    {
+      "taskId": "syn_03_karplus_pluck",
+      "heldOut": {
+        "mrStftDb": 18.07,
+        "ltSpecDb": 15.77,
+        "logMelL1Db": 19.56,
+        "mfccL2": 74.09,
+        "envRmsL1Db": 7.47,
+        "dynRangeErrDb": 12.93,
+        "stereoCorrErr": 0
+      }
+    },
+    {
+      "taskId": "syn_04_stereo_detune_pad",
+      "heldOut": {
+        "mrStftDb": 14.78,
+        "ltSpecDb": 12.96,
+        "logMelL1Db": 15.67,
+        "mfccL2": 65.01,
+        "envRmsL1Db": 8.83,
+        "dynRangeErrDb": 5.18,
+        "stereoCorrErr": 0.393
+      }
+    }
+  ],
+  "mean": {
+    "mrStftDb": 15.66,
+    "ltSpecDb": 14.01,
+    "logMelL1Db": 16.48,
+    "mfccL2": 61.18,
+    "envRmsL1Db": 6.62,
+    "dynRangeErrDb": 8.11,
+    "stereoCorrErr": 0.34
+  }
+}

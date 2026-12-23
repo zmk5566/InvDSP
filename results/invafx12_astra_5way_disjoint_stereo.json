@@ -1,0 +1,1422 @@
+{
+  "bypassRows": [
+    {
+      "taskId": "afx_01_warm_asym_drive",
+      "family": "nonlinear",
+      "mean": {
+        "mrStftDb": 5.95,
+        "ltSpecDb": 5.34,
+        "logMelL1Db": 5.57,
+        "mfccL2": 26.26,
+        "envRmsL1Db": 4.25,
+        "dynRangeErrDb": 1.56,
+        "stereoCorrErr": 0.094
+      }
+    },
+    {
+      "taskId": "afx_02_lofi_bitcrush_bp",
+      "family": "nonlinear",
+      "mean": {
+        "mrStftDb": 6.34,
+        "ltSpecDb": 5.74,
+        "logMelL1Db": 5.94,
+        "mfccL2": 39.36,
+        "envRmsL1Db": 7.22,
+        "dynRangeErrDb": 4,
+        "stereoCorrErr": 0.251
+      }
+    },
+    {
+      "taskId": "afx_03_resonant_tilt_eq",
+      "family": "spectral",
+      "mean": {
+        "mrStftDb": 4.05,
+        "ltSpecDb": 3.56,
+        "logMelL1Db": 3.63,
+        "mfccL2": 18.5,
+        "envRmsL1Db": 4.53,
+        "dynRangeErrDb": 0.85,
+        "stereoCorrErr": 0.17
+      }
+    },
+    {
+      "taskId": "afx_04_haas_widener_scoop",
+      "family": "spectral",
+      "mean": {
+        "mrStftDb": 6.46,
+        "ltSpecDb": 6.25,
+        "logMelL1Db": 6.43,
+        "mfccL2": 29.22,
+        "envRmsL1Db": 5.61,
+        "dynRangeErrDb": 0.9,
+        "stereoCorrErr": 0.462
+      }
+    },
+    {
+      "taskId": "afx_05_punchy_bus_comp",
+      "family": "dynamics",
+      "mean": {
+        "mrStftDb": 9.56,
+        "ltSpecDb": 9.46,
+        "logMelL1Db": 9.39,
+        "mfccL2": 30.07,
+        "envRmsL1Db": 9,
+        "dynRangeErrDb": 6.27,
+        "stereoCorrErr": 0.051
+      }
+    },
+    {
+      "taskId": "afx_06_multiband_dynamics",
+      "family": "dynamics",
+      "mean": {
+        "mrStftDb": 7.87,
+        "ltSpecDb": 8.27,
+        "logMelL1Db": 7.61,
+        "mfccL2": 28.27,
+        "envRmsL1Db": 8.85,
+        "dynRangeErrDb": 5.75,
+        "stereoCorrErr": 0.089
+      }
+    },
+    {
+      "taskId": "afx_07_stereo_tremolo_tone",
+      "family": "modulation",
+      "mean": {
+        "mrStftDb": 3.94,
+        "ltSpecDb": 2.59,
+        "logMelL1Db": 3.58,
+        "mfccL2": 13.06,
+        "envRmsL1Db": 2.97,
+        "dynRangeErrDb": 2.31,
+        "stereoCorrErr": 0.03
+      }
+    },
+    {
+      "taskId": "afx_08_quad_chorus_warm",
+      "family": "modulation",
+      "mean": {
+        "mrStftDb": 6.28,
+        "ltSpecDb": 4,
+        "logMelL1Db": 4.79,
+        "mfccL2": 19.01,
+        "envRmsL1Db": 3.24,
+        "dynRangeErrDb": 0.82,
+        "stereoCorrErr": 0.34
+      }
+    },
+    {
+      "taskId": "afx_09_sat_lpf_asym_delay",
+      "family": "time_space",
+      "mean": {
+        "mrStftDb": 6.96,
+        "ltSpecDb": 3.54,
+        "logMelL1Db": 5.96,
+        "mfccL2": 30.86,
+        "envRmsL1Db": 2.17,
+        "dynRangeErrDb": 4.92,
+        "stereoCorrErr": 0.281
+      }
+    },
+    {
+      "taskId": "afx_10_dark_hall_reverb",
+      "family": "time_space",
+      "mean": {
+        "mrStftDb": 7.58,
+        "ltSpecDb": 4.28,
+        "logMelL1Db": 6.68,
+        "mfccL2": 32.59,
+        "envRmsL1Db": 4.2,
+        "dynRangeErrDb": 3.73,
+        "stereoCorrErr": 0.395
+      }
+    },
+    {
+      "taskId": "afx_11_bbjs_comp_fuzz_eq",
+      "family": "non_faust_blackbox",
+      "mean": {
+        "mrStftDb": 5.28,
+        "ltSpecDb": 4.25,
+        "logMelL1Db": 4.68,
+        "mfccL2": 27.2,
+        "envRmsL1Db": 3.23,
+        "dynRangeErrDb": 4.35,
+        "stereoCorrErr": 0.09
+      }
+    },
+    {
+      "taskId": "afx_12_bbjs_tilt_pingpong",
+      "family": "non_faust_blackbox",
+      "mean": {
+        "mrStftDb": 6.26,
+        "ltSpecDb": 4.89,
+        "logMelL1Db": 5.78,
+        "mfccL2": 27.07,
+        "envRmsL1Db": 5.95,
+        "dynRangeErrDb": 3.4,
+        "stereoCorrErr": 0.348
+      }
+    }
+  ],
+  "reeval": [
+    {
+      "modelId": "astra",
+      "condition": "audio_only",
+      "taskId": "afx_03_resonant_tilt_eq",
+      "family": "spectral",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 5.86,
+      "disjointStereo": {
+        "mrStftDb": 4.39,
+        "ltSpecDb": 3.45,
+        "modErr": 0.68,
+        "stereoErr": 0.05,
+        "logMelL1Db": 3.88,
+        "mfccL2": 17,
+        "envRmsL1Db": 3.27,
+        "dynRangeErrDb": 2.63,
+        "stereoCorrErr": 0.054
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "audio_only",
+      "taskId": "afx_01_warm_asym_drive",
+      "family": "nonlinear",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 4.38,
+      "disjointStereo": {
+        "mrStftDb": 3.94,
+        "ltSpecDb": 1.9,
+        "modErr": 0.83,
+        "stereoErr": 0.09,
+        "logMelL1Db": 2.97,
+        "mfccL2": 14.02,
+        "envRmsL1Db": 3.16,
+        "dynRangeErrDb": 1.33,
+        "stereoCorrErr": 0.115
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "audio_only",
+      "taskId": "afx_02_lofi_bitcrush_bp",
+      "family": "nonlinear",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 7.23,
+      "disjointStereo": {
+        "mrStftDb": 6.28,
+        "ltSpecDb": 4.65,
+        "modErr": 2.3,
+        "stereoErr": 0.71,
+        "logMelL1Db": 5.26,
+        "mfccL2": 23.26,
+        "envRmsL1Db": 5.15,
+        "dynRangeErrDb": 2.27,
+        "stereoCorrErr": 0.663
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "audio_only",
+      "taskId": "afx_04_haas_widener_scoop",
+      "family": "spectral",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 6.49,
+      "disjointStereo": {
+        "mrStftDb": 7.51,
+        "ltSpecDb": 6.88,
+        "modErr": 1.17,
+        "stereoErr": 0.64,
+        "logMelL1Db": 7.1,
+        "mfccL2": 32.93,
+        "envRmsL1Db": 7.21,
+        "dynRangeErrDb": 1.22,
+        "stereoCorrErr": 0.537
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "audio_only",
+      "taskId": "afx_05_punchy_bus_comp",
+      "family": "dynamics",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 2.19,
+      "disjointStereo": {
+        "mrStftDb": 1.24,
+        "ltSpecDb": 0.63,
+        "modErr": 0.28,
+        "stereoErr": 0.03,
+        "logMelL1Db": 1.01,
+        "mfccL2": 4.65,
+        "envRmsL1Db": 0.73,
+        "dynRangeErrDb": 0.99,
+        "stereoCorrErr": 0.032
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "audio_only",
+      "taskId": "afx_06_multiband_dynamics",
+      "family": "dynamics",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 5.33,
+      "disjointStereo": {
+        "mrStftDb": 7.01,
+        "ltSpecDb": 7.17,
+        "modErr": 0.58,
+        "stereoErr": 0.02,
+        "logMelL1Db": 6.8,
+        "mfccL2": 24.8,
+        "envRmsL1Db": 7.46,
+        "dynRangeErrDb": 2.3,
+        "stereoCorrErr": 0.029
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "audio_only",
+      "taskId": "afx_07_stereo_tremolo_tone",
+      "family": "modulation",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 2.64,
+      "disjointStereo": {
+        "mrStftDb": 2.46,
+        "ltSpecDb": 0.58,
+        "modErr": 1.17,
+        "stereoErr": 0.01,
+        "logMelL1Db": 2.39,
+        "mfccL2": 9.46,
+        "envRmsL1Db": 1.56,
+        "dynRangeErrDb": 1.87,
+        "stereoCorrErr": 0.013
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "audio_only",
+      "taskId": "afx_08_quad_chorus_warm",
+      "family": "modulation",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 5.46,
+      "disjointStereo": {
+        "mrStftDb": 6.03,
+        "ltSpecDb": 3.02,
+        "modErr": 1.56,
+        "stereoErr": 0.26,
+        "logMelL1Db": 4.55,
+        "mfccL2": 18.83,
+        "envRmsL1Db": 2.34,
+        "dynRangeErrDb": 1.2,
+        "stereoCorrErr": 0.278
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "audio_only",
+      "taskId": "afx_09_sat_lpf_asym_delay",
+      "family": "time_space",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 5.9,
+      "disjointStereo": {
+        "mrStftDb": 5.87,
+        "ltSpecDb": 2.54,
+        "modErr": 1.22,
+        "stereoErr": 0.25,
+        "logMelL1Db": 4.97,
+        "mfccL2": 21.51,
+        "envRmsL1Db": 3.2,
+        "dynRangeErrDb": 1.4,
+        "stereoCorrErr": 0.286
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "audio_only",
+      "taskId": "afx_11_bbjs_comp_fuzz_eq",
+      "family": "non_faust_blackbox",
+      "isBlackboxNonFaust": true,
+      "oldHeldMR": 4.69,
+      "disjointStereo": {
+        "mrStftDb": 5.49,
+        "ltSpecDb": 5.15,
+        "modErr": 0.73,
+        "stereoErr": 0.04,
+        "logMelL1Db": 5.01,
+        "mfccL2": 26,
+        "envRmsL1Db": 4.02,
+        "dynRangeErrDb": 1.22,
+        "stereoCorrErr": 0.048
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "audio_only",
+      "taskId": "afx_10_dark_hall_reverb",
+      "family": "time_space",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 7.11,
+      "disjointStereo": {
+        "mrStftDb": 6.23,
+        "ltSpecDb": 2.41,
+        "modErr": 1.19,
+        "stereoErr": 0.16,
+        "logMelL1Db": 4.76,
+        "mfccL2": 23.62,
+        "envRmsL1Db": 1.82,
+        "dynRangeErrDb": 2.45,
+        "stereoCorrErr": 0.178
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "audio_only",
+      "taskId": "afx_12_bbjs_tilt_pingpong",
+      "family": "non_faust_blackbox",
+      "isBlackboxNonFaust": true,
+      "oldHeldMR": 4.86,
+      "disjointStereo": {
+        "mrStftDb": 5.23,
+        "ltSpecDb": 2.74,
+        "modErr": 1.02,
+        "stereoErr": 0.1,
+        "logMelL1Db": 4.46,
+        "mfccL2": 23.34,
+        "envRmsL1Db": 1.32,
+        "dynRangeErrDb": 2.07,
+        "stereoCorrErr": 0.122
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "probes_only",
+      "taskId": "afx_01_warm_asym_drive",
+      "family": "nonlinear",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 1.74,
+      "disjointStereo": {
+        "mrStftDb": 4.35,
+        "ltSpecDb": 2.23,
+        "modErr": 2.23,
+        "stereoErr": 0.59,
+        "logMelL1Db": 3.34,
+        "mfccL2": 16.16,
+        "envRmsL1Db": 1.2,
+        "dynRangeErrDb": 0.99,
+        "stereoCorrErr": 0.507
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "probes_only",
+      "taskId": "afx_03_resonant_tilt_eq",
+      "family": "spectral",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 1.31,
+      "disjointStereo": {
+        "mrStftDb": 1.14,
+        "ltSpecDb": 1.07,
+        "modErr": 0.25,
+        "stereoErr": 0.02,
+        "logMelL1Db": 1.12,
+        "mfccL2": 6.13,
+        "envRmsL1Db": 0.56,
+        "dynRangeErrDb": 0.23,
+        "stereoCorrErr": 0.029
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "probes_only",
+      "taskId": "afx_02_lofi_bitcrush_bp",
+      "family": "nonlinear",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 4.95,
+      "disjointStereo": {
+        "mrStftDb": 4.84,
+        "ltSpecDb": 1.88,
+        "modErr": 2.39,
+        "stereoErr": 0.71,
+        "logMelL1Db": 4.12,
+        "mfccL2": 18.85,
+        "envRmsL1Db": 3.02,
+        "dynRangeErrDb": 2.46,
+        "stereoCorrErr": 0.663
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "probes_only",
+      "taskId": "afx_05_punchy_bus_comp",
+      "family": "dynamics",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 1.58,
+      "disjointStereo": {
+        "mrStftDb": 1.42,
+        "ltSpecDb": 0.81,
+        "modErr": 0.35,
+        "stereoErr": 0.03,
+        "logMelL1Db": 1.24,
+        "mfccL2": 4.51,
+        "envRmsL1Db": 0.99,
+        "dynRangeErrDb": 1.58,
+        "stereoCorrErr": 0.035
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "probes_only",
+      "taskId": "afx_04_haas_widener_scoop",
+      "family": "spectral",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 5.2,
+      "disjointStereo": {
+        "mrStftDb": 5.43,
+        "ltSpecDb": 4.09,
+        "modErr": 1.11,
+        "stereoErr": 0.99,
+        "logMelL1Db": 4.56,
+        "mfccL2": 21.2,
+        "envRmsL1Db": 2.61,
+        "dynRangeErrDb": 1.41,
+        "stereoCorrErr": 0.69
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "probes_only",
+      "taskId": "afx_06_multiband_dynamics",
+      "family": "dynamics",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 2.7,
+      "disjointStereo": {
+        "mrStftDb": 4.82,
+        "ltSpecDb": 3.19,
+        "modErr": 2.19,
+        "stereoErr": 0.58,
+        "logMelL1Db": 4.34,
+        "mfccL2": 17.79,
+        "envRmsL1Db": 2.94,
+        "dynRangeErrDb": 2.14,
+        "stereoCorrErr": 0.501
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "probes_only",
+      "taskId": "afx_07_stereo_tremolo_tone",
+      "family": "modulation",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 3.26,
+      "disjointStereo": {
+        "mrStftDb": 3.19,
+        "ltSpecDb": 1.28,
+        "modErr": 0.89,
+        "stereoErr": 0.03,
+        "logMelL1Db": 3.07,
+        "mfccL2": 11.22,
+        "envRmsL1Db": 2.74,
+        "dynRangeErrDb": 1.57,
+        "stereoCorrErr": 0.042
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "probes_only",
+      "taskId": "afx_08_quad_chorus_warm",
+      "family": "modulation",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 4.67,
+      "disjointStereo": {
+        "mrStftDb": 5,
+        "ltSpecDb": 1.96,
+        "modErr": 1.31,
+        "stereoErr": 0.17,
+        "logMelL1Db": 3.78,
+        "mfccL2": 15.97,
+        "envRmsL1Db": 1.8,
+        "dynRangeErrDb": 0.91,
+        "stereoCorrErr": 0.195
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "probes_only",
+      "taskId": "afx_09_sat_lpf_asym_delay",
+      "family": "time_space",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 5.58,
+      "disjointStereo": {
+        "mrStftDb": 5.03,
+        "ltSpecDb": 1.89,
+        "modErr": 1,
+        "stereoErr": 0.09,
+        "logMelL1Db": 4.07,
+        "mfccL2": 17.85,
+        "envRmsL1Db": 1.21,
+        "dynRangeErrDb": 1.55,
+        "stereoCorrErr": 0.113
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "probes_only",
+      "taskId": "afx_11_bbjs_comp_fuzz_eq",
+      "family": "non_faust_blackbox",
+      "isBlackboxNonFaust": true,
+      "oldHeldMR": 1.97,
+      "disjointStereo": {
+        "mrStftDb": 4.96,
+        "ltSpecDb": 3.16,
+        "modErr": 2.28,
+        "stereoErr": 0.58,
+        "logMelL1Db": 4.11,
+        "mfccL2": 18.46,
+        "envRmsL1Db": 2.53,
+        "dynRangeErrDb": 2.52,
+        "stereoCorrErr": 0.502
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "probes_only",
+      "taskId": "afx_10_dark_hall_reverb",
+      "family": "time_space",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 6.04,
+      "disjointStereo": {
+        "mrStftDb": 5.91,
+        "ltSpecDb": 2.48,
+        "modErr": 1.06,
+        "stereoErr": 0.14,
+        "logMelL1Db": 4.55,
+        "mfccL2": 23.14,
+        "envRmsL1Db": 1.93,
+        "dynRangeErrDb": 1.7,
+        "stereoCorrErr": 0.165
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "probes_only",
+      "taskId": "afx_12_bbjs_tilt_pingpong",
+      "family": "non_faust_blackbox",
+      "isBlackboxNonFaust": true,
+      "oldHeldMR": 4.72,
+      "disjointStereo": {
+        "mrStftDb": 5.19,
+        "ltSpecDb": 2.1,
+        "modErr": 1.04,
+        "stereoErr": 0.06,
+        "logMelL1Db": 4.25,
+        "mfccL2": 20.9,
+        "envRmsL1Db": 1.93,
+        "dynRangeErrDb": 1.84,
+        "stereoCorrErr": 0.073
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_r1_only",
+      "taskId": "afx_01_warm_asym_drive",
+      "family": "nonlinear",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 1.84,
+      "disjointStereo": {
+        "mrStftDb": 1.85,
+        "ltSpecDb": 1.02,
+        "modErr": 0.56,
+        "stereoErr": 0.05,
+        "logMelL1Db": 1.42,
+        "mfccL2": 8.16,
+        "envRmsL1Db": 0.65,
+        "dynRangeErrDb": 0.67,
+        "stereoCorrErr": 0.069
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_r1_only",
+      "taskId": "afx_03_resonant_tilt_eq",
+      "family": "spectral",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 0.67,
+      "disjointStereo": {
+        "mrStftDb": 3.93,
+        "ltSpecDb": 2.23,
+        "modErr": 2.11,
+        "stereoErr": 0.65,
+        "logMelL1Db": 3.22,
+        "mfccL2": 13.7,
+        "envRmsL1Db": 1.9,
+        "dynRangeErrDb": 0.75,
+        "stereoCorrErr": 0.581
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_r1_only",
+      "taskId": "afx_02_lofi_bitcrush_bp",
+      "family": "nonlinear",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 4.49,
+      "disjointStereo": {
+        "mrStftDb": 4.6,
+        "ltSpecDb": 2.09,
+        "modErr": 2.35,
+        "stereoErr": 0.71,
+        "logMelL1Db": 4.01,
+        "mfccL2": 19.56,
+        "envRmsL1Db": 1.84,
+        "dynRangeErrDb": 3.34,
+        "stereoCorrErr": 0.663
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_r1_only",
+      "taskId": "afx_04_haas_widener_scoop",
+      "family": "spectral",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 4.83,
+      "disjointStereo": {
+        "mrStftDb": 4.93,
+        "ltSpecDb": 2.3,
+        "modErr": 0.91,
+        "stereoErr": 1.29,
+        "logMelL1Db": 4.01,
+        "mfccL2": 17.32,
+        "envRmsL1Db": 0.77,
+        "dynRangeErrDb": 0.83,
+        "stereoCorrErr": 0.813
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_r1_only",
+      "taskId": "afx_05_punchy_bus_comp",
+      "family": "dynamics",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 2.06,
+      "disjointStereo": {
+        "mrStftDb": 1.94,
+        "ltSpecDb": 1.25,
+        "modErr": 0.46,
+        "stereoErr": 0.03,
+        "logMelL1Db": 1.84,
+        "mfccL2": 7.92,
+        "envRmsL1Db": 1.11,
+        "dynRangeErrDb": 1.23,
+        "stereoCorrErr": 0.039
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_r1_only",
+      "taskId": "afx_06_multiband_dynamics",
+      "family": "dynamics",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 1.66,
+      "disjointStereo": {
+        "mrStftDb": 4.13,
+        "ltSpecDb": 2.35,
+        "modErr": 1.88,
+        "stereoErr": 0.58,
+        "logMelL1Db": 3.62,
+        "mfccL2": 16.17,
+        "envRmsL1Db": 1.44,
+        "dynRangeErrDb": 1.68,
+        "stereoCorrErr": 0.501
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_r1_only",
+      "taskId": "afx_07_stereo_tremolo_tone",
+      "family": "modulation",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 2.47,
+      "disjointStereo": {
+        "mrStftDb": 2.27,
+        "ltSpecDb": 0.53,
+        "modErr": 1.14,
+        "stereoErr": 0.01,
+        "logMelL1Db": 2.17,
+        "mfccL2": 8.22,
+        "envRmsL1Db": 1.53,
+        "dynRangeErrDb": 1.71,
+        "stereoCorrErr": 0.01
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_r1_only",
+      "taskId": "afx_08_quad_chorus_warm",
+      "family": "modulation",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 5.08,
+      "disjointStereo": {
+        "mrStftDb": 5.12,
+        "ltSpecDb": 2.13,
+        "modErr": 1.49,
+        "stereoErr": 0.24,
+        "logMelL1Db": 3.63,
+        "mfccL2": 14.96,
+        "envRmsL1Db": 1.06,
+        "dynRangeErrDb": 0.61,
+        "stereoCorrErr": 0.249
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_r1_only",
+      "taskId": "afx_10_dark_hall_reverb",
+      "family": "time_space",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 5.28,
+      "disjointStereo": {
+        "mrStftDb": 5.12,
+        "ltSpecDb": 1.83,
+        "modErr": 0.9,
+        "stereoErr": 0.07,
+        "logMelL1Db": 3.75,
+        "mfccL2": 18.12,
+        "envRmsL1Db": 1.19,
+        "dynRangeErrDb": 1.67,
+        "stereoCorrErr": 0.079
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_r1_only",
+      "taskId": "afx_09_sat_lpf_asym_delay",
+      "family": "time_space",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 5.19,
+      "disjointStereo": {
+        "mrStftDb": 5.56,
+        "ltSpecDb": 2.66,
+        "modErr": 1.03,
+        "stereoErr": 0.06,
+        "logMelL1Db": 4.62,
+        "mfccL2": 20.93,
+        "envRmsL1Db": 1.72,
+        "dynRangeErrDb": 0.89,
+        "stereoCorrErr": 0.077
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_r1_only",
+      "taskId": "afx_11_bbjs_comp_fuzz_eq",
+      "family": "non_faust_blackbox",
+      "isBlackboxNonFaust": true,
+      "oldHeldMR": 1.94,
+      "disjointStereo": {
+        "mrStftDb": 5.38,
+        "ltSpecDb": 3.97,
+        "modErr": 2.07,
+        "stereoErr": 0.58,
+        "logMelL1Db": 4.64,
+        "mfccL2": 20.27,
+        "envRmsL1Db": 3.84,
+        "dynRangeErrDb": 2.29,
+        "stereoCorrErr": 0.502
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_text",
+      "taskId": "afx_01_warm_asym_drive",
+      "family": "nonlinear",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 1.44,
+      "disjointStereo": {
+        "mrStftDb": 4.3,
+        "ltSpecDb": 2.29,
+        "modErr": 2.29,
+        "stereoErr": 0.59,
+        "logMelL1Db": 3.4,
+        "mfccL2": 16.29,
+        "envRmsL1Db": 1.48,
+        "dynRangeErrDb": 1.29,
+        "stereoCorrErr": 0.507
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_r1_only",
+      "taskId": "afx_12_bbjs_tilt_pingpong",
+      "family": "non_faust_blackbox",
+      "isBlackboxNonFaust": true,
+      "oldHeldMR": 4.47,
+      "disjointStereo": {
+        "mrStftDb": 4.91,
+        "ltSpecDb": 1.95,
+        "modErr": 1.09,
+        "stereoErr": 0.1,
+        "logMelL1Db": 4.12,
+        "mfccL2": 18.35,
+        "envRmsL1Db": 2.03,
+        "dynRangeErrDb": 1.11,
+        "stereoCorrErr": 0.128
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_text",
+      "taskId": "afx_03_resonant_tilt_eq",
+      "family": "spectral",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 0.77,
+      "disjointStereo": {
+        "mrStftDb": 3.99,
+        "ltSpecDb": 2.25,
+        "modErr": 2.11,
+        "stereoErr": 0.65,
+        "logMelL1Db": 3.28,
+        "mfccL2": 13.97,
+        "envRmsL1Db": 1.9,
+        "dynRangeErrDb": 0.77,
+        "stereoCorrErr": 0.581
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_text",
+      "taskId": "afx_05_punchy_bus_comp",
+      "family": "dynamics",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 2.11,
+      "disjointStereo": {
+        "mrStftDb": 1.96,
+        "ltSpecDb": 1.23,
+        "modErr": 0.39,
+        "stereoErr": 0.02,
+        "logMelL1Db": 1.81,
+        "mfccL2": 7.02,
+        "envRmsL1Db": 1.27,
+        "dynRangeErrDb": 1.86,
+        "stereoCorrErr": 0.029
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_text",
+      "taskId": "afx_02_lofi_bitcrush_bp",
+      "family": "nonlinear",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 4.11,
+      "disjointStereo": {
+        "mrStftDb": 4.41,
+        "ltSpecDb": 1.81,
+        "modErr": 2.26,
+        "stereoErr": 0.71,
+        "logMelL1Db": 3.79,
+        "mfccL2": 18.08,
+        "envRmsL1Db": 1.83,
+        "dynRangeErrDb": 4.12,
+        "stereoCorrErr": 0.663
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_text",
+      "taskId": "afx_04_haas_widener_scoop",
+      "family": "spectral",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 4.42,
+      "disjointStereo": {
+        "mrStftDb": 4.75,
+        "ltSpecDb": 2.2,
+        "modErr": 0.95,
+        "stereoErr": 2.05,
+        "logMelL1Db": 3.95,
+        "mfccL2": 17.32,
+        "envRmsL1Db": 0.86,
+        "dynRangeErrDb": 1.08,
+        "stereoCorrErr": 0.988
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_text",
+      "taskId": "afx_06_multiband_dynamics",
+      "family": "dynamics",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 1.62,
+      "disjointStereo": {
+        "mrStftDb": 1.81,
+        "ltSpecDb": 1.45,
+        "modErr": 0.52,
+        "stereoErr": 0.03,
+        "logMelL1Db": 1.71,
+        "mfccL2": 10.93,
+        "envRmsL1Db": 0.93,
+        "dynRangeErrDb": 0.73,
+        "stereoCorrErr": 0.045
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_text",
+      "taskId": "afx_07_stereo_tremolo_tone",
+      "family": "modulation",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 1.93,
+      "disjointStereo": {
+        "mrStftDb": 1.82,
+        "ltSpecDb": 0.45,
+        "modErr": 0.82,
+        "stereoErr": 0.02,
+        "logMelL1Db": 1.7,
+        "mfccL2": 6.57,
+        "envRmsL1Db": 1.51,
+        "dynRangeErrDb": 1.89,
+        "stereoCorrErr": 0.024
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_text",
+      "taskId": "afx_08_quad_chorus_warm",
+      "family": "modulation",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 4.89,
+      "disjointStereo": {
+        "mrStftDb": 5.31,
+        "ltSpecDb": 2.45,
+        "modErr": 1.93,
+        "stereoErr": 0.47,
+        "logMelL1Db": 4.02,
+        "mfccL2": 15.6,
+        "envRmsL1Db": 1.84,
+        "dynRangeErrDb": 1.21,
+        "stereoCorrErr": 0.578
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_text",
+      "taskId": "afx_09_sat_lpf_asym_delay",
+      "family": "time_space",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 3.72,
+      "disjointStereo": {
+        "mrStftDb": 3.91,
+        "ltSpecDb": 1.51,
+        "modErr": 1.01,
+        "stereoErr": 0.14,
+        "logMelL1Db": 3.27,
+        "mfccL2": 14.43,
+        "envRmsL1Db": 1.36,
+        "dynRangeErrDb": 2.45,
+        "stereoCorrErr": 0.171
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_text",
+      "taskId": "afx_11_bbjs_comp_fuzz_eq",
+      "family": "non_faust_blackbox",
+      "isBlackboxNonFaust": true,
+      "oldHeldMR": 1.73,
+      "disjointStereo": {
+        "mrStftDb": 4.48,
+        "ltSpecDb": 2.46,
+        "modErr": 1.99,
+        "stereoErr": 0.58,
+        "logMelL1Db": 3.57,
+        "mfccL2": 16.97,
+        "envRmsL1Db": 1.53,
+        "dynRangeErrDb": 0.63,
+        "stereoCorrErr": 0.502
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_text",
+      "taskId": "afx_10_dark_hall_reverb",
+      "family": "time_space",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 5,
+      "disjointStereo": {
+        "mrStftDb": 4.81,
+        "ltSpecDb": 1.47,
+        "modErr": 0.88,
+        "stereoErr": 0.06,
+        "logMelL1Db": 3.57,
+        "mfccL2": 18.5,
+        "envRmsL1Db": 1.03,
+        "dynRangeErrDb": 0.88,
+        "stereoCorrErr": 0.069
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_audio",
+      "taskId": "afx_01_warm_asym_drive",
+      "family": "nonlinear",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 1.34,
+      "disjointStereo": {
+        "mrStftDb": 4.31,
+        "ltSpecDb": 2.33,
+        "modErr": 2.18,
+        "stereoErr": 0.59,
+        "logMelL1Db": 3.37,
+        "mfccL2": 16.27,
+        "envRmsL1Db": 1.57,
+        "dynRangeErrDb": 1.74,
+        "stereoCorrErr": 0.507
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_audio",
+      "taskId": "afx_03_resonant_tilt_eq",
+      "family": "spectral",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 0.55,
+      "disjointStereo": {
+        "mrStftDb": 3.87,
+        "ltSpecDb": 2.17,
+        "modErr": 2.09,
+        "stereoErr": 0.65,
+        "logMelL1Db": 3.19,
+        "mfccL2": 13.64,
+        "envRmsL1Db": 1.82,
+        "dynRangeErrDb": 0.58,
+        "stereoCorrErr": 0.581
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_text",
+      "taskId": "afx_12_bbjs_tilt_pingpong",
+      "family": "non_faust_blackbox",
+      "isBlackboxNonFaust": true,
+      "oldHeldMR": 4.45,
+      "disjointStereo": {
+        "mrStftDb": 4.94,
+        "ltSpecDb": 2.05,
+        "modErr": 1.09,
+        "stereoErr": 0.24,
+        "logMelL1Db": 4.11,
+        "mfccL2": 19.22,
+        "envRmsL1Db": 1.43,
+        "dynRangeErrDb": 1.61,
+        "stereoCorrErr": 0.297
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_audio",
+      "taskId": "afx_05_punchy_bus_comp",
+      "family": "dynamics",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 1.01,
+      "disjointStereo": {
+        "mrStftDb": 3.46,
+        "ltSpecDb": 1.43,
+        "modErr": 2.1,
+        "stereoErr": 0.51,
+        "logMelL1Db": 3.05,
+        "mfccL2": 12.09,
+        "envRmsL1Db": 1.1,
+        "dynRangeErrDb": 2.1,
+        "stereoCorrErr": 0.407
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_audio",
+      "taskId": "afx_02_lofi_bitcrush_bp",
+      "family": "nonlinear",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 3.98,
+      "disjointStereo": {
+        "mrStftDb": 4.45,
+        "ltSpecDb": 1.67,
+        "modErr": 2.21,
+        "stereoErr": 0.71,
+        "logMelL1Db": 3.76,
+        "mfccL2": 17.87,
+        "envRmsL1Db": 2.46,
+        "dynRangeErrDb": 2.18,
+        "stereoCorrErr": 0.663
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_audio",
+      "taskId": "afx_06_multiband_dynamics",
+      "family": "dynamics",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 1.6,
+      "disjointStereo": {
+        "mrStftDb": 4.12,
+        "ltSpecDb": 2.54,
+        "modErr": 1.81,
+        "stereoErr": 0.58,
+        "logMelL1Db": 3.61,
+        "mfccL2": 16.6,
+        "envRmsL1Db": 1.1,
+        "dynRangeErrDb": 0.99,
+        "stereoCorrErr": 0.501
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_audio",
+      "taskId": "afx_07_stereo_tremolo_tone",
+      "family": "modulation",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 2.5,
+      "disjointStereo": {
+        "mrStftDb": 2.28,
+        "ltSpecDb": 0.72,
+        "modErr": 1.17,
+        "stereoErr": 0.01,
+        "logMelL1Db": 2.23,
+        "mfccL2": 8.19,
+        "envRmsL1Db": 1.6,
+        "dynRangeErrDb": 2.09,
+        "stereoCorrErr": 0.014
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_audio",
+      "taskId": "afx_09_sat_lpf_asym_delay",
+      "family": "time_space",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 2.08,
+      "disjointStereo": {
+        "mrStftDb": 2.11,
+        "ltSpecDb": 1.26,
+        "modErr": 0.54,
+        "stereoErr": 0.02,
+        "logMelL1Db": 1.69,
+        "mfccL2": 8.42,
+        "envRmsL1Db": 1.71,
+        "dynRangeErrDb": 1.22,
+        "stereoCorrErr": 0.028
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_audio",
+      "taskId": "afx_04_haas_widener_scoop",
+      "family": "spectral",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 0.46,
+      "disjointStereo": {
+        "mrStftDb": 3.23,
+        "ltSpecDb": 2.39,
+        "modErr": 0.64,
+        "stereoErr": 0.54,
+        "logMelL1Db": 2.85,
+        "mfccL2": 11.71,
+        "envRmsL1Db": 1.48,
+        "dynRangeErrDb": 0.71,
+        "stereoCorrErr": 0.436
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_audio",
+      "taskId": "afx_11_bbjs_comp_fuzz_eq",
+      "family": "non_faust_blackbox",
+      "isBlackboxNonFaust": true,
+      "oldHeldMR": 2.03,
+      "disjointStereo": {
+        "mrStftDb": 4.57,
+        "ltSpecDb": 2.48,
+        "modErr": 2.18,
+        "stereoErr": 0.58,
+        "logMelL1Db": 3.69,
+        "mfccL2": 17.69,
+        "envRmsL1Db": 1.73,
+        "dynRangeErrDb": 1.53,
+        "stereoCorrErr": 0.502
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_audio",
+      "taskId": "afx_08_quad_chorus_warm",
+      "family": "modulation",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 5.15,
+      "disjointStereo": {
+        "mrStftDb": 5.47,
+        "ltSpecDb": 1.9,
+        "modErr": 1.63,
+        "stereoErr": 0.17,
+        "logMelL1Db": 4.19,
+        "mfccL2": 16.77,
+        "envRmsL1Db": 1.76,
+        "dynRangeErrDb": 0.83,
+        "stereoCorrErr": 0.212
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_audio",
+      "taskId": "afx_10_dark_hall_reverb",
+      "family": "time_space",
+      "isBlackboxNonFaust": false,
+      "oldHeldMR": 2.72,
+      "disjointStereo": {
+        "mrStftDb": 2.42,
+        "ltSpecDb": 0.74,
+        "modErr": 0.46,
+        "stereoErr": 0.06,
+        "logMelL1Db": 1.68,
+        "mfccL2": 8.95,
+        "envRmsL1Db": 0.55,
+        "dynRangeErrDb": 0.58,
+        "stereoCorrErr": 0.076
+      },
+      "compiled": true,
+      "finite": true
+    },
+    {
+      "modelId": "astra",
+      "condition": "bilevel_audio",
+      "taskId": "afx_12_bbjs_tilt_pingpong",
+      "family": "non_faust_blackbox",
+      "isBlackboxNonFaust": true,
+      "oldHeldMR": 3.41,
+      "disjointStereo": {
+        "mrStftDb": 4.17,
+        "ltSpecDb": 1.48,
+        "modErr": 0.88,
+        "stereoErr": 0.08,
+        "logMelL1Db": 3.37,
+        "mfccL2": 15.49,
+        "envRmsL1Db": 0.96,
+        "dynRangeErrDb": 1.21,
+        "stereoCorrErr": 0.094
+      },
+      "compiled": true,
+      "finite": true
+    }
+  ]
+}

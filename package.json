@@ -1,0 +1,26 @@
+{
+  "name": "invdsp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "InvDSP — From Audio to Editable Code: Bi-Level Neuro-Symbolic Synthesis of Audio DSP Programs",
+  "license": "MIT",
+  "author": "Zhengyang Ma",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zmk5566/InvDSP.git"
+  },
+  "homepage": "https://zmk5566.github.io/InvDSP/",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "verify": "node scripts/verify_setup.mjs",
+    "eval:invafx12": "node scripts/run_invafx12.mjs",
+    "eval:fixed-rack": "node scripts/run_fixed_rack.mjs",
+    "eval:invsynth4": "node scripts/run_invsynth4.mjs",
+    "eval:fixed-synth": "node scripts/run_ubersynth_baseline.mjs"
+  },
+  "dependencies": {
+    "@grame/faustwasm": "^0.20.1"
+  }
+}

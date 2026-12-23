@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236">
+  <defs>
+    <style>
+      .sans { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .mono { font-family: Menlo, "DejaVu Sans Mono", monospace; }
+      .eyebrow { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 7.1px; font-weight: 700; letter-spacing: 0.85px; }
+      .card-title { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9.2px; font-weight: 700; fill: #1D1D1C; }
+      .body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 7.5px; fill: #41413E; }
+      .body-bold { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 7.5px; font-weight: 700; fill: #1D1D1C; }
+      .tag { font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 6.9px; fill: #5E5D57; }
+      .lbl { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 7.2px; font-weight: 700; fill: #1D1D1C; }
+    </style>
+    <marker id="arr-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L7.5,4 L0,7 Z" fill="#1D1D1C"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L7.5,4 L0,7 Z" fill="#1E6B5E"/>
+    </marker>
+    <marker id="arr-ochre" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L7.5,4 L0,7 Z" fill="#C49312"/>
+    </marker>
+    <marker id="arr-stone" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L7.5,4 L0,7 Z" fill="#76756D"/>
+    </marker>
+  </defs>
+
+  <!-- Crisp white page canvas -->
+  <rect x="0" y="0" width="720" height="236" fill="#FFFFFF"/>
+
+  <!-- ========================================================= -->
+  <!-- COLUMN 1: INPUT & PROFILING (x=6..160)                    -->
+  <!-- ========================================================= -->
+  <!-- Card 1A: Active Paired A/B -->
+  <rect x="6" y="8" width="154" height="104" fill="#F6F4EE" stroke="#1D1D1C" stroke-width="0.9"/>
+  <rect x="6" y="8" width="154" height="2.6" fill="#1D1D1C"/>
+  <rect x="14" y="17" width="5" height="5" fill="#1E6B5E"/>
+  <text x="23" y="22" class="eyebrow" fill="#76756D">01 / INPUT PROFILING</text>
+  <text x="14" y="36" class="card-title">Active Paired A/B</text>
+
+  <!-- Embedded micro Dry -> Black-Box T -> Wet waveform graphic -->
+  <rect x="14" y="42" width="46" height="30" fill="#FFFFFF" stroke="#D8D5CB" stroke-width="0.7"/>
+  <text x="17" y="49" class="mono" font-size="5.5" fill="#76756D">A (x)</text>
+  <line x1="17" y1="61" x2="57" y2="61" stroke="#E2DFD5" stroke-width="0.5"/>
+  <polyline points="17,61 20,57 22,65 25,54 27,67 30,58 33,64 36,59 39,62 42,56 45,66 48,59 51,64 54,60 57,61"
+            fill="none" stroke="#1D1D1C" stroke-width="1.05"/>
+
+  <line x1="60" y1="58" x2="68" y2="58" stroke="#1D1D1C" stroke-width="0.9" marker-end="url(#arr-ink)"/>
+  <rect x="69" y="48" width="23" height="20" fill="#1D1D1C"/>
+  <text x="80.5" y="61.5" text-anchor="middle" class="sans" font-size="10" font-weight="700" font-style="italic" fill="#F6F4EE">T</text>
+  <line x1="92" y1="58" x2="100" y2="58" stroke="#1E6B5E" stroke-width="0.9" marker-end="url(#arr-teal)"/>
+
+  <rect x="101" y="42" width="51" height="30" fill="#FFFFFF" stroke="#1E6B5E" stroke-width="0.8"/>
+  <text x="104" y="49" class="mono" font-size="5.5" fill="#1E6B5E">B (y*)</text>
+  <line x1="104" y1="61" x2="149" y2="61" stroke="#D5E7E3" stroke-width="0.5"/>
+  <polyline points="104,61 107,53 110,68 113,52 116,69 119,55 122,67 125,56 128,66 131,53 134,68 137,55 140,67 143,58 146,64 149,61"
+            fill="none" stroke="#1E6B5E" stroke-width="1.1"/>
+
+  <text x="14" y="84" class="body">Unknown black-box processor</text>
+  <text x="14" y="95" class="tag">FX: 2.8 s stereo | Synth: MIDI</text>
+  <text x="14" y="105" class="tag">Zero gradients | Any language</text>
+
+  <!-- Card 1B: Acoustic Probes -->
+  <rect x="6" y="128" width="154" height="100" fill="#FFFFFF" stroke="#C9C5B9" stroke-width="0.9"/>
+  <rect x="6" y="128" width="2.6" height="100" fill="#76756D"/>
+  <rect x="14" y="136" width="5" height="5" fill="#76756D"/>
+  <text x="23" y="141" class="eyebrow" fill="#76756D">02 / DESCRIPTORS</text>
+  <text x="14" y="155" class="card-title">Acoustic Probes (F<tspan font-size="6.8" dy="2">probe</tspan><tspan dy="-2">)</tspan></text>
+
+  <!-- Micro 6-band spectral transfer + LFO sparkline -->
+  <rect x="14" y="161" width="138" height="26" fill="#F6F4EE" stroke="#E2DFD5" stroke-width="0.6"/>
+  <line x1="18" y1="182" x2="84" y2="182" stroke="#C9C5B9" stroke-width="0.5"/>
+  <rect x="20" y="175" width="7" height="7" fill="#76756D"/>
+  <rect x="30" y="171" width="7" height="11" fill="#76756D"/>
+  <rect x="40" y="166" width="7" height="16" fill="#1D1D1C"/>
+  <rect x="50" y="172" width="7" height="10" fill="#1D1D1C"/>
+  <rect x="60" y="168" width="7" height="14" fill="#1E6B5E"/>
+  <rect x="70" y="177" width="7" height="5" fill="#C49312"/>
+  <line x1="89" y1="164" x2="89" y2="184" stroke="#D8D5CB" stroke-width="0.6"/>
+  <text x="148" y="169" text-anchor="end" class="mono" font-size="5.3" fill="#76756D">LFO / Echo</text>
+  <path d="M95,179 Q101,172 107,179 T119,179 T131,179 T143,179" fill="none" stroke="#C49312" stroke-width="1.2"/>
+
+  <text x="14" y="199" class="body">Global RMS, centroid &amp; stereo</text>
+  <text x="14" y="210" class="body">6-band EQ, comp Δ, harmonic Δ</text>
+  <text x="14" y="221" class="body">AM/stereo LFO &amp; gated echo taps</text>
+
+  <!-- Vertical arrow 1A -> 1B -->
+  <line x1="83" y1="112" x2="83" y2="127" stroke="#76756D" stroke-width="1.0" marker-end="url(#arr-stone)"/>
+
+  <!-- ========================================================= -->
+  <!-- COLUMNS 2-3: BI-LEVEL LOOP (x=190..532)                   -->
+  <!-- ========================================================= -->
+  <!-- OUTER LOOP CONTAINER (Upper Band y=8..106) -->
+  <rect x="190" y="8" width="342" height="98" fill="#F6F4EE" stroke="#1D1D1C" stroke-width="0.85"/>
+  <rect x="190" y="8" width="342" height="15" fill="#1D1D1C"/>
+  <rect x="196" y="13" width="5" height="5" fill="#2A8A7A"/>
+  <text x="206" y="18" class="eyebrow" fill="#F6F4EE">OUTER LOOP  /  DISCRETE SYMBOLIC TOPOLOGY SYNTHESIS (G ∈ <tspan font-style="italic">G</tspan>, r = 1..3)</text>
+
+  <!-- Outer Left: Symbolic DSP Architect (LLM) -->
+  <rect x="198" y="29" width="162" height="71" fill="#FFFFFF" stroke="#1D1D1C" stroke-width="0.85"/>
+  <text x="206" y="42" class="card-title">Symbolic DSP Architect (LLM)</text>
+  <!-- Micro signal-flow graph icon -->
+  <circle cx="210" cy="54" r="2.2" fill="#1D1D1C"/>
+  <line x1="212" y1="54" x2="223" y2="54" stroke="#1D1D1C" stroke-width="0.9"/>
+  <rect x="223" y="49" width="22" height="10" fill="#F6F4EE" stroke="#1D1D1C" stroke-width="0.8"/>
+  <text x="234" y="56.5" text-anchor="middle" class="mono" font-size="6.0" fill="#1D1D1C">EQ</text>
+  <line x1="245" y1="54" x2="255" y2="54" stroke="#1D1D1C" stroke-width="0.9"/>
+  <rect x="255" y="49" width="26" height="10" fill="#EDF5F3" stroke="#1E6B5E" stroke-width="0.8"/>
+  <text x="268" y="56.5" text-anchor="middle" class="mono" font-size="6.0" fill="#1E6B5E">SAT</text>
+  <line x1="281" y1="54" x2="291" y2="54" stroke="#1D1D1C" stroke-width="0.9"/>
+  <rect x="291" y="49" width="26" height="10" fill="#F6F4EE" stroke="#C49312" stroke-width="0.8"/>
+  <text x="304" y="56.5" text-anchor="middle" class="mono" font-size="6.0" fill="#9E7308">DLY</text>
+  <line x1="317" y1="54" x2="327" y2="54" stroke="#1D1D1C" stroke-width="0.9"/>
+  <circle cx="329" cy="54" r="2.2" fill="#1E6B5E"/>
+  <text x="206" y="73" class="body">Proposes / revises graph G &amp; Ω(G)</text>
+  <text x="206" y="84" class="body">Text-only OR native-audio input</text>
+  <text x="206" y="94" class="tag">API lookup: 1,052 primitives (&lt;1 ms)</text>
+
+  <!-- Outer Right: Residual & Bound Feedback -->
+  <!-- Here muted vermilion #C84B3B is semantically accurate: bound saturation warning! -->
+  <rect x="382" y="29" width="142" height="71" fill="#FFFFFF" stroke="#C9C5B9" stroke-width="0.85"/>
+  <rect x="382" y="29" width="2.8" height="71" fill="#C49312"/>
+  <text x="391" y="42" class="card-title">Residual &amp; Bound Feedback</text>
+  <!-- Mini bound-saturation fader bars -->
+  <line x1="392" y1="53" x2="448" y2="53" stroke="#D8D5CB" stroke-width="1.6"/>
+  <rect x="442" y="49.5" width="5" height="7" fill="#C84B3B"/>
+  <text x="453" y="55.5" class="mono" font-size="6.0" fill="#B54132">HIT_MAX</text>
+  <line x1="392" y1="63" x2="448" y2="63" stroke="#D8D5CB" stroke-width="1.6"/>
+  <rect x="392" y="59.5" width="5" height="7" fill="#C49312"/>
+  <text x="453" y="65.5" class="mono" font-size="6.0" fill="#9E7308">HIT_MIN</text>
+  <text x="391" y="80" class="body">Post-opt structural residuals R<tspan font-size="5.6" dy="1.8">r</tspan></text>
+  <text x="391" y="91" class="body">Bound-saturation flags B<tspan font-size="5.6" dy="1.8">r</tspan></text>
+
+  <!-- Arrow Feedback -> Architect -->
+  <line x1="382" y1="64" x2="362" y2="64" stroke="#C49312" stroke-width="1.15" marker-end="url(#arr-ochre)"/>
+
+  <!-- INNER LOOP CONTAINER (Lower Band y=128..228, header cleanly on BOTTOM edge) -->
+  <rect x="190" y="128" width="342" height="100" fill="#FFFFFF" stroke="#76756D" stroke-width="0.85" stroke-dasharray="3,2"/>
+  <rect x="190" y="213" width="342" height="15" fill="#ECE9DF"/>
+  <rect x="196" y="218" width="5" height="5" fill="#C49312"/>
+  <text x="206" y="223" class="eyebrow" fill="#1D1D1C">INNER LOOP  /  CONTINUOUS BLACK-BOX PARAMETER FIT (θ ∈ Ω(G))</text>
+
+  <!-- Inner Left: Compiled Execution -->
+  <rect x="198" y="135" width="150" height="71" fill="#F6F4EE" stroke="#C9C5B9" stroke-width="0.85"/>
+  <text x="206" y="148" class="card-title">Compiled Engine Φ(G, θ; x)</text>
+  <text x="206" y="162" class="body">Single LLVM-JIT compile (66 ms)</text>
+  <text x="206" y="173" class="body">Zero recompile across all trials</text>
+  <text x="206" y="184" class="body">Isolated worker | Crash/NaN guard</text>
+  <text x="206" y="196" class="tag">1 compile repair turn on error</text>
+
+  <!-- Inner Right: Derivative-Free Solver -->
+  <rect x="368" y="135" width="156" height="71" fill="#FFFFFF" stroke="#1D1D1C" stroke-width="0.85"/>
+  <rect x="368" y="135" width="2.8" height="71" fill="#1E6B5E"/>
+  <text x="377" y="148" class="card-title">Derivative-Free Solver</text>
+  <!-- Mini loss-descent sparkline -->
+  <polyline points="378,156 390,159 402,165 414,168 428,170 442,172 458,173 472,173"
+            fill="none" stroke="#1E6B5E" stroke-width="1.25"/>
+  <circle cx="472" cy="173" r="2.2" fill="#1E6B5E"/>
+  <text x="479" y="174.5" class="mono" font-size="6.0" fill="#1E6B5E">B=180</text>
+  <text x="377" y="186" class="body">1) Pattern Search -&gt; 2) Sparse ES</text>
+  <text x="377" y="197" class="tag">Min L_MR-STFT + LT + Mod</text>
+
+  <!-- Arrow Engine -> Solver -->
+  <line x1="348" y1="170" x2="366" y2="170" stroke="#1D1D1C" stroke-width="1.05" marker-end="url(#arr-ink)"/>
+
+  <!-- Vertical Orthogonal Loop Arrows (Outer <-> Inner: unobstructed channel) -->
+  <!-- Architect -> Engine (Graph G_r) -->
+  <line x1="274" y1="100" x2="274" y2="133" stroke="#1D1D1C" stroke-width="1.2" marker-end="url(#arr-ink)"/>
+  <text x="268" y="119.5" text-anchor="end" class="lbl">Graph G<tspan font-size="5.5" dy="1.5">r</tspan></text>
+
+  <!-- Solver -> Feedback (Best theta*_r) -->
+  <line x1="452" y1="135" x2="452" y2="102" stroke="#C49312" stroke-width="1.2" marker-end="url(#arr-ochre)"/>
+  <text x="458" y="119.5" text-anchor="start" class="lbl" fill="#9E7308">Best θ*<tspan font-size="5.5" dy="1.5">r</tspan></text>
+
+  <!-- Orthogonal Input Connectors (Col 1 -> Outer Loop) -->
+  <!-- Optional Audio: straight horizontal dashed line -->
+  <line x1="160" y1="53" x2="196" y2="53" stroke="#1E6B5E" stroke-width="1.0" stroke-dasharray="2.5,2" marker-end="url(#arr-teal)"/>
+  <text x="175" y="41" text-anchor="middle" class="sans" font-size="6.3" font-weight="700" fill="#1E6B5E">Opt.</text>
+  <text x="175" y="48.5" text-anchor="middle" class="sans" font-size="6.3" font-weight="700" fill="#1E6B5E">Audio</text>
+
+  <!-- Probes -> Architect: crisp right-angle elbow -->
+  <polyline points="160,175 175,175 175,77 196,77" fill="none" stroke="#1D1D1C" stroke-width="1.1" marker-end="url(#arr-ink)"/>
+  <rect x="163" y="113" width="24" height="12" fill="#FFFFFF"/>
+  <text x="175" y="121.5" text-anchor="middle" class="lbl">F<tspan font-size="5.3" dy="1.5">probe</tspan></text>
+
+  <!-- ========================================================= -->
+  <!-- COLUMN 4: OUTPUT & EVALUATION (x=568..714)                -->
+  <!-- ========================================================= -->
+  <!-- Card 4A: Executable Editable DSP Code (Verified Deep Pine Teal!) -->
+  <rect x="568" y="8" width="146" height="104" fill="#EEF5F3" stroke="#1E6B5E" stroke-width="1.15"/>
+  <rect x="568" y="8" width="146" height="3.2" fill="#1E6B5E"/>
+  <rect x="576" y="18" width="5" height="5" fill="#1E6B5E"/>
+  <text x="585" y="23" class="eyebrow" fill="#1E6B5E">03 / OUTPUT</text>
+  <text x="576" y="37" class="card-title">Editable DSP Program</text>
+
+  <!-- Studio-style 0px horizontal faders graphic -->
+  <g transform="translate(576, 44)">
+    <line x1="0" y1="5" x2="88" y2="5" stroke="#CAD8D4" stroke-width="1.8"/>
+    <line x1="0" y1="5" x2="54" y2="5" stroke="#1D1D1C" stroke-width="1.8"/>
+    <rect x="51" y="1.5" width="6" height="7" fill="#1D1D1C"/>
+    <text x="94" y="7.5" class="mono" font-size="6.0" fill="#41413E">Drive</text>
+
+    <line x1="0" y1="15" x2="88" y2="15" stroke="#CAD8D4" stroke-width="1.8"/>
+    <line x1="0" y1="15" x2="36" y2="15" stroke="#1E6B5E" stroke-width="1.8"/>
+    <rect x="33" y="11.5" width="6" height="7" fill="#1E6B5E"/>
+    <text x="94" y="17.5" class="mono" font-size="6.0" fill="#1E6B5E">Cutoff</text>
+
+    <line x1="0" y1="25" x2="88" y2="25" stroke="#CAD8D4" stroke-width="1.8"/>
+    <line x1="0" y1="25" x2="68" y2="25" stroke="#C49312" stroke-width="1.8"/>
+    <rect x="65" y="21.5" width="6" height="7" fill="#C49312"/>
+    <text x="94" y="27.5" class="mono" font-size="6.0" fill="#41413E">Ratio</text>
+  </g>
+
+  <text x="576" y="84" class="body-bold">RTF 0.047 @ 48 kHz (21× RT)</text>
+  <text x="576" y="95" class="body">93.6% active controls (Seed 1)</text>
+  <text x="576" y="106" class="tag">Standalone Faust (.dsp)</text>
+
+  <!-- Card 4B: Unseen Generalization -->
+  <rect x="568" y="128" width="146" height="100" fill="#F6F4EE" stroke="#C9C5B9" stroke-width="0.9"/>
+  <rect x="576" y="136" width="5" height="5" fill="#1D1D1C"/>
+  <text x="585" y="141" class="eyebrow" fill="#76756D">04 / EVALUATION</text>
+  <text x="576" y="155" class="card-title">Unseen Generalization</text>
+  <text x="576" y="171" class="body-bold">FX: 4 disjoint stereo songs</text>
+  <text x="576" y="182" class="body">Synth: unseen melody &amp; chords</text>
+  <line x1="576" y1="190" x2="704" y2="190" stroke="#D8D5CB" stroke-width="0.7"/>
+  <text x="576" y="202" class="body-bold">5 Unoptimized Metrics (*)</text>
+  <text x="576" y="213" class="tag">Log-Mel* | MFCC* | EnvRMS*</text>
+  <text x="576" y="223" class="tag">DR-Err*  | Stereo LRCorr*</text>
+
+  <!-- Orthogonal Output Connectors (Solver -> Output -> Eval) -->
+  <polyline points="524,170 550,170 550,60 566,60" fill="none" stroke="#1E6B5E" stroke-width="1.25" marker-end="url(#arr-teal)"/>
+  <rect x="534" y="111" width="32" height="12" fill="#FFFFFF"/>
+  <text x="550" y="119.5" text-anchor="middle" class="lbl" fill="#1E6B5E">(G*, θ*)</text>
+
+  <line x1="641" y1="112" x2="641" y2="127" stroke="#1D1D1C" stroke-width="1.0" marker-end="url(#arr-ink)"/>
+</svg>

@@ -1,0 +1,112 @@
+[
+  {
+    "taskId": "heavy_01_6stage_chorus_reverb",
+    "cmaes_540": {
+      "mrStftDb": 4.98,
+      "ltSpecDb": 2.65,
+      "modErr": 0.94,
+      "stereoErr": 0.04,
+      "logMelL1Db": 3.75,
+      "mfccL2": 18.17,
+      "envRmsL1Db": 1.86,
+      "dynRangeErrDb": 1.14,
+      "stereoCorrErr": 0.04
+    },
+    "cmaes_optMs": 166260,
+    "astra_tools_bilevel": {
+      "heldOut": {
+        "mrStftDb": 6.4,
+        "ltSpecDb": 2.46,
+        "modErr": 0.81,
+        "stereoErr": 0.05,
+        "logMelL1Db": 4.67,
+        "mfccL2": 21.73,
+        "envRmsL1Db": 1.47,
+        "dynRangeErrDb": 1.04,
+        "stereoCorrErr": 0.048
+      },
+      "sliders": 22,
+      "totalApi": 5,
+      "totalPTok": 41819,
+      "totalCTok": 7292,
+      "trace": [
+        {
+          "outer": 1,
+          "sliders": 22,
+          "refMR": 6.66,
+          "disjMR": 6.86,
+          "disjLogMel": 5.24
+        },
+        {
+          "outer": 2,
+          "sliders": 22,
+          "refMR": 6.62,
+          "disjMR": 6.67,
+          "disjLogMel": 4.92
+        },
+        {
+          "outer": 3,
+          "sliders": 22,
+          "refMR": 6.51,
+          "disjMR": 6.4,
+          "disjLogMel": 4.67
+        }
+      ]
+    }
+  },
+  {
+    "taskId": "heavy_02_6stage_crush_delay_rev",
+    "cmaes_540": {
+      "mrStftDb": 3.98,
+      "ltSpecDb": 1.59,
+      "modErr": 0.75,
+      "stereoErr": 0.06,
+      "logMelL1Db": 3.55,
+      "mfccL2": 17.04,
+      "envRmsL1Db": 1.54,
+      "dynRangeErrDb": 2.07,
+      "stereoCorrErr": 0.07
+    },
+    "cmaes_optMs": 138615,
+    "astra_tools_bilevel": {
+      "heldOut": {
+        "mrStftDb": 6.25,
+        "ltSpecDb": 3.24,
+        "modErr": 1.07,
+        "stereoErr": 0.28,
+        "logMelL1Db": 5.2,
+        "mfccL2": 21.44,
+        "envRmsL1Db": 2.09,
+        "dynRangeErrDb": 1.33,
+        "stereoCorrErr": 0.359
+      },
+      "sliders": 22,
+      "totalApi": 3,
+      "totalPTok": 17355,
+      "totalCTok": 4796,
+      "trace": [
+        {
+          "outer": 1,
+          "sliders": 21,
+          "refMR": 5.62,
+          "disjMR": 6.41,
+          "disjLogMel": 5.35
+        },
+        {
+          "outer": 2,
+          "sliders": 22,
+          "refMR": 5.8,
+          "disjMR": 6.25,
+          "disjLogMel": 5.2
+        },
+        {
+          "outer": 3,
+          "sliders": 22,
+          "refMR": 5.79,
+          "disjMR": 6.22,
+          "disjLogMel": 5.18
+        }
+      ]
+    }
+  }
+]

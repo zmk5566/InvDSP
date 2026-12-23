@@ -1,0 +1,410 @@
+[
+  {
+    "taskId": "afx_01_warm_asym_drive",
+    "maxRounds": 9,
+    "bestRound": 7,
+    "totalPromptTok": 29430,
+    "totalCompTok": 4524,
+    "totalApi": 0,
+    "totalWallSec": 73.65,
+    "bestHeldOut": {
+      "mrStftDb": 4.73,
+      "ltSpecDb": 4.08,
+      "modErr": 0.8,
+      "stereoErr": 0.09,
+      "logMelL1Db": 4.28,
+      "mfccL2": 19.92,
+      "envRmsL1Db": 3.21,
+      "dynRangeErrDb": 1.62,
+      "stereoCorrErr": 0.118
+    },
+    "roundTrace": [
+      {
+        "r": 1,
+        "compileErr": "ERROR : BoxIdent[tanh] is defined here : maths.lib:797\n",
+        "wallSec": 8.22
+      },
+      {
+        "r": 2,
+        "refMR": 7.07,
+        "refLT": 7.16,
+        "disjMR": 7.63,
+        "disjLogMel": 7.47,
+        "disjEnv": 6.15,
+        "wallSec": 14.98
+      },
+      {
+        "r": 3,
+        "refMR": 5.78,
+        "refLT": 4.29,
+        "disjMR": 5.33,
+        "disjLogMel": 4.76,
+        "disjEnv": 2.74,
+        "wallSec": 24.52
+      },
+      {
+        "r": 4,
+        "refMR": 5.97,
+        "refLT": 4.33,
+        "disjMR": 5.58,
+        "disjLogMel": 5.06,
+        "disjEnv": 3.47,
+        "wallSec": 33.55
+      },
+      {
+        "r": 5,
+        "refMR": 5.18,
+        "refLT": 3.93,
+        "disjMR": 5.08,
+        "disjLogMel": 4.59,
+        "disjEnv": 3.17,
+        "wallSec": 41.57
+      },
+      {
+        "r": 6,
+        "refMR": 5.24,
+        "refLT": 3.81,
+        "disjMR": 5.1,
+        "disjLogMel": 4.71,
+        "disjEnv": 3.94,
+        "wallSec": 49.54
+      },
+      {
+        "r": 7,
+        "refMR": 5,
+        "refLT": 3.57,
+        "disjMR": 4.73,
+        "disjLogMel": 4.28,
+        "disjEnv": 3.21,
+        "wallSec": 57.53
+      },
+      {
+        "r": 8,
+        "refMR": 5.04,
+        "refLT": 3.58,
+        "disjMR": 4.79,
+        "disjLogMel": 4.38,
+        "disjEnv": 3.54,
+        "wallSec": 65.68
+      },
+      {
+        "r": 9,
+        "refMR": 5,
+        "refLT": 3.59,
+        "disjMR": 4.78,
+        "disjLogMel": 4.38,
+        "disjEnv": 3.52,
+        "wallSec": 73.65
+      }
+    ]
+  },
+  {
+    "taskId": "afx_04_haas_widener_scoop",
+    "maxRounds": 9,
+    "bestRound": 9,
+    "totalPromptTok": 28978,
+    "totalCompTok": 4121,
+    "totalApi": 0,
+    "totalWallSec": 68.88,
+    "bestHeldOut": {
+      "mrStftDb": 4.01,
+      "ltSpecDb": 4.35,
+      "modErr": 0.94,
+      "stereoErr": 0.14,
+      "logMelL1Db": 4.21,
+      "mfccL2": 20.75,
+      "envRmsL1Db": 2.58,
+      "dynRangeErrDb": 1.3,
+      "stereoCorrErr": 0.158
+    },
+    "roundTrace": [
+      {
+        "r": 1,
+        "refMR": 4.94,
+        "refLT": 3.64,
+        "disjMR": 5.44,
+        "disjLogMel": 5.23,
+        "disjEnv": 2.9,
+        "wallSec": 6.75
+      },
+      {
+        "r": 2,
+        "refMR": 5.98,
+        "refLT": 4.82,
+        "disjMR": 6.55,
+        "disjLogMel": 6.3,
+        "disjEnv": 4.68,
+        "wallSec": 15.84
+      },
+      {
+        "r": 3,
+        "refMR": 2.89,
+        "refLT": 3.3,
+        "disjMR": 4.01,
+        "disjLogMel": 4.21,
+        "disjEnv": 2.54,
+        "wallSec": 23.27
+      },
+      {
+        "r": 4,
+        "refMR": 4.14,
+        "refLT": 3.41,
+        "disjMR": 4.88,
+        "disjLogMel": 4.7,
+        "disjEnv": 2.62,
+        "wallSec": 30.49
+      },
+      {
+        "r": 5,
+        "refMR": 3.6,
+        "refLT": 3.43,
+        "disjMR": 4.42,
+        "disjLogMel": 4.38,
+        "disjEnv": 2.69,
+        "wallSec": 37.7
+      },
+      {
+        "r": 6,
+        "refMR": 3.44,
+        "refLT": 3.8,
+        "disjMR": 4.56,
+        "disjLogMel": 4.69,
+        "disjEnv": 3.02,
+        "wallSec": 45.62
+      },
+      {
+        "r": 7,
+        "refMR": 3.42,
+        "refLT": 3.76,
+        "disjMR": 4.74,
+        "disjLogMel": 4.95,
+        "disjEnv": 3.11,
+        "wallSec": 54.21
+      },
+      {
+        "r": 8,
+        "refMR": 3.01,
+        "refLT": 3.46,
+        "disjMR": 4.12,
+        "disjLogMel": 4.33,
+        "disjEnv": 2.92,
+        "wallSec": 61.46
+      },
+      {
+        "r": 9,
+        "refMR": 2.89,
+        "refLT": 3.29,
+        "disjMR": 4.01,
+        "disjLogMel": 4.21,
+        "disjEnv": 2.58,
+        "wallSec": 68.88
+      }
+    ]
+  },
+  {
+    "taskId": "afx_09_sat_lpf_asym_delay",
+    "maxRounds": 9,
+    "bestRound": 5,
+    "totalPromptTok": 28410,
+    "totalCompTok": 4033,
+    "totalApi": 0,
+    "totalWallSec": 68.13,
+    "bestHeldOut": {
+      "mrStftDb": 5.38,
+      "ltSpecDb": 2.46,
+      "modErr": 1.24,
+      "stereoErr": 0.09,
+      "logMelL1Db": 4.48,
+      "mfccL2": 19.03,
+      "envRmsL1Db": 2.84,
+      "dynRangeErrDb": 2.47,
+      "stereoCorrErr": 0.105
+    },
+    "roundTrace": [
+      {
+        "r": 1,
+        "refMR": 5.35,
+        "refLT": 1.64,
+        "disjMR": 5.43,
+        "disjLogMel": 4.65,
+        "disjEnv": 2.8,
+        "wallSec": 6.77
+      },
+      {
+        "r": 2,
+        "refMR": 5.24,
+        "refLT": 1.7,
+        "disjMR": 5.18,
+        "disjLogMel": 4.35,
+        "disjEnv": 2.57,
+        "wallSec": 14.21
+      },
+      {
+        "r": 3,
+        "refMR": 5.11,
+        "refLT": 1.64,
+        "disjMR": 5.13,
+        "disjLogMel": 4.28,
+        "disjEnv": 2.52,
+        "wallSec": 21.89
+      },
+      {
+        "r": 4,
+        "refMR": 5.22,
+        "refLT": 1.85,
+        "disjMR": 5.49,
+        "disjLogMel": 4.51,
+        "disjEnv": 2.49,
+        "wallSec": 29.58
+      },
+      {
+        "r": 5,
+        "refMR": 5.05,
+        "refLT": 1.68,
+        "disjMR": 5.38,
+        "disjLogMel": 4.48,
+        "disjEnv": 2.84,
+        "wallSec": 37.16
+      },
+      {
+        "r": 6,
+        "refMR": 5.49,
+        "refLT": 1.73,
+        "disjMR": 5.61,
+        "disjLogMel": 4.78,
+        "disjEnv": 2.61,
+        "wallSec": 45.48
+      },
+      {
+        "r": 7,
+        "refMR": 4.93,
+        "refLT": 1.92,
+        "disjMR": 5.21,
+        "disjLogMel": 4.33,
+        "disjEnv": 2.64,
+        "wallSec": 53.2
+      },
+      {
+        "r": 8,
+        "refMR": 5.32,
+        "refLT": 2,
+        "disjMR": 5.26,
+        "disjLogMel": 4.34,
+        "disjEnv": 2.2,
+        "wallSec": 60.63
+      },
+      {
+        "r": 9,
+        "refMR": 5.1,
+        "refLT": 1.75,
+        "disjMR": 5.53,
+        "disjLogMel": 4.61,
+        "disjEnv": 2.93,
+        "wallSec": 68.13
+      }
+    ]
+  },
+  {
+    "taskId": "afx_11_bbjs_comp_fuzz_eq",
+    "maxRounds": 9,
+    "bestRound": 7,
+    "totalPromptTok": 40460,
+    "totalCompTok": 7097,
+    "totalApi": 1,
+    "totalWallSec": 103.55,
+    "bestHeldOut": {
+      "mrStftDb": 2.87,
+      "ltSpecDb": 2.12,
+      "modErr": 0.63,
+      "stereoErr": 0.06,
+      "logMelL1Db": 2.36,
+      "mfccL2": 12.49,
+      "envRmsL1Db": 1.79,
+      "dynRangeErrDb": 0.98,
+      "stereoCorrErr": 0.078
+    },
+    "roundTrace": [
+      {
+        "r": 1,
+        "refMR": 3.95,
+        "refLT": 3.03,
+        "disjMR": 4.05,
+        "disjLogMel": 3.67,
+        "disjEnv": 2.79,
+        "wallSec": 11.85
+      },
+      {
+        "r": 2,
+        "refMR": 4.19,
+        "refLT": 2.95,
+        "disjMR": 3.98,
+        "disjLogMel": 3.55,
+        "disjEnv": 2.5,
+        "wallSec": 22.56
+      },
+      {
+        "r": 3,
+        "refMR": 3.67,
+        "refLT": 2.44,
+        "disjMR": 3.21,
+        "disjLogMel": 2.75,
+        "disjEnv": 1.82,
+        "wallSec": 33.08
+      },
+      {
+        "r": 4,
+        "refMR": 3.85,
+        "refLT": 2.21,
+        "disjMR": 2.85,
+        "disjLogMel": 2.34,
+        "disjEnv": 1.37,
+        "wallSec": 44.58
+      },
+      {
+        "r": 5,
+        "refMR": 3.52,
+        "refLT": 2.31,
+        "disjMR": 3.31,
+        "disjLogMel": 2.88,
+        "disjEnv": 2.33,
+        "wallSec": 56.12
+      },
+      {
+        "r": 6,
+        "refMR": 3.31,
+        "refLT": 1.91,
+        "disjMR": 2.74,
+        "disjLogMel": 2.29,
+        "disjEnv": 1.7,
+        "wallSec": 67.9
+      },
+      {
+        "r": 7,
+        "refMR": 3.1,
+        "refLT": 1.63,
+        "disjMR": 2.87,
+        "disjLogMel": 2.36,
+        "disjEnv": 1.79,
+        "wallSec": 79.63
+      },
+      {
+        "r": 8,
+        "refMR": 3.07,
+        "refLT": 1.52,
+        "disjMR": 2.84,
+        "disjLogMel": 2.28,
+        "disjEnv": 1.34,
+        "wallSec": 91.64
+      },
+      {
+        "r": 9,
+        "refMR": 3.09,
+        "refLT": 1.51,
+        "disjMR": 2.97,
+        "disjLogMel": 2.4,
+        "disjEnv": 1.38,
+        "wallSec": 103.55
+      }
+    ]
+  }
+]
