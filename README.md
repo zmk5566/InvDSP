@@ -2,7 +2,8 @@
 
 **Bi-Level Neuro-Symbolic Synthesis of Audio DSP Programs**
 
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF-1E6B5E?style=flat-square)](https://zmk5566.github.io/InvDSP/paper.pdf)
+[![arXiv:2612.38842](https://img.shields.io/badge/arXiv-2612.38842-B31B1B?style=flat-square)](https://arxiv.org/abs/2612.38842)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-1E6B5E?style=flat-square)](https://arxiv.org/pdf/2612.38842)
 [![Live Demo & 24 WASM Plugins](https://img.shields.io/badge/Live%20Demo-24%20WASM%20Plugins-9A6F08?style=flat-square)](https://zmk5566.github.io/InvDSP/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4B5563?style=flat-square)](LICENSE)
 
@@ -230,11 +231,14 @@ If you find **InvDSP**, **InvAFx-12**, or **InvSynth-4** useful in your research
 
 ```bibtex
 @article{ma2026invdsp,
-  title   = {From Audio to Editable Code: Bi-Level Neuro-Symbolic Synthesis of Audio DSP Programs},
-  author  = {Ma, Zhengyang},
-  journal = {arXiv preprint},
-  year    = {2026},
-  url     = {https://github.com/zmk5566/InvDSP}
+  title         = {From Audio to Editable Code: Bi-Level Neuro-Symbolic Synthesis of Audio DSP Programs},
+  author        = {Ma, Zhengyang},
+  journal       = {arXiv preprint arXiv:2612.38842},
+  year          = {2026},
+  eprint        = {2612.38842},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SD},
+  url           = {https://arxiv.org/abs/2612.38842}
 }
 ```
 
